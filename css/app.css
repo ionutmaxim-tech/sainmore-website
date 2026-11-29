@@ -19,15 +19,11 @@ body {
   background-image: radial-gradient(circle at 10% 4%, var(--glow-a), transparent 50%), radial-gradient(circle at 0% 40%, var(--glow-b), transparent 52%), radial-gradient(circle at 100% 100%, var(--glow-c), transparent 48%);
   background-repeat: no-repeat; background-size: 100% 100%; background-attachment: fixed;
 }
-/* Title bar: 48 px, logo 42 px, the Map button where the page starts */
+/* Title bar: 48 px, logo 42 px, the Map’s ⌄ where the page starts (the app’s back and forward arrows need a script, so the site has none) */
 .titlebar { grid-area: tb; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 0.75rem 0 0.6875rem; }
 .tb-brand { display: flex; align-items: center; gap: 0.75rem; min-width: calc(14rem - 1.6875rem); color: var(--ink); text-decoration: none; }
-.tb-map {
-  display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 16px; border-radius: 10px;
-  background: linear-gradient(100deg, var(--lit-from), var(--lit-to)); color: var(--on-lit); font-size: 13px; font-weight: 700; text-decoration: none; box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.3);
-}
-.tb-map:hover { color: var(--on-lit); text-decoration: none; filter: brightness(1.08); }
-.tb-map .ic { width: 16px; height: 16px; }
+.tb-map { display: grid; place-items: center; width: 28px; height: 30px; border-radius: 8px; color: var(--ink-2); }
+.tb-map:hover { background: var(--overlay); color: var(--ink); text-decoration: none; }
 .tb-brand img { width: 42px; height: 42px; }
 .tb-lockup { display: inline-flex; flex-direction: column; align-items: stretch; }
 .tb-lockup .wordmark { font-size: 22px; line-height: 1; letter-spacing: 0.02em; }
@@ -87,7 +83,7 @@ body {
 .side-nav a[aria-current="page"] { border-color: transparent; background: var(--ink); color: var(--canvas); font-weight: 700; box-shadow: 0 0 22px var(--card-glow); }
 .side-nav a[aria-current="page"] .n { color: var(--canvas); }
 
-/* The sAInmore cubes behind the screens (CubeBackdrop.tsx at v0.8.26): same places, sizes, strengths and loops.
+/* The sainmore cubes behind the screens (CubeBackdrop.tsx at v0.8.26): same places, sizes, strengths and loops.
    No timer here: a slow CSS drift, and none at all when the visitor asks for less motion. */
 /* The page: set into the window with rounded corners on the left, a faint dot grid and a thin rim */
 .cubes {
@@ -107,16 +103,51 @@ main { grid-area: main; position: relative; z-index: 1; min-width: 0; min-height
 .page { max-width: 60rem; margin: 0 auto; }
 .view { max-width: 60rem; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem) 0; scroll-margin-top: 1rem; }
 .view + .view { border-top: 1px solid var(--rule); }
-/* A screen's header card (constellationKit.ts): the place's picture in a small box, its name as a small spaced heading, what it is for under it */
-.view-head { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 1rem; min-height: 66px; margin-bottom: 1.25rem; padding: 12px 20px 12px 70px; border: 1px solid var(--card-edge); border-radius: 26px; background: linear-gradient(135deg, var(--card-a), var(--card-b)); box-shadow: var(--card-hi), var(--card-shadow); }
-.view-head h2 { flex-basis: 100%; margin: 0; font: 600 11.5px/1.5 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan-soft); }
-.view-head h2 .ic { position: absolute; left: 16px; top: 50%; translate: 0 -50%; width: 40px; height: 40px; padding: 7px; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface-2); }
-.view-head h2 .ic:not(.ic-art) { padding: 10px; color: var(--accent); }
+/* A screen's banner (banner.css at v0.8.48): the place's picture straight on it, a short phrase, an edge lit in its colour; the description under it */
+.view-head { position: relative; margin-bottom: 1.25rem; }
+.banner {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-height: 48px; padding: 6px 12px 6px 11px; border: 1px solid transparent; border-radius: 14px;
+  background:
+    radial-gradient(60% 220% at 0% 50%, color-mix(in srgb, var(--banner-ink) 22%, transparent), transparent 62%) padding-box,
+    linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 90%, #fff) 0%, var(--surface-2) 42%, var(--surface) 100%) padding-box,
+    linear-gradient(96deg, var(--banner-ink) 0%, color-mix(in srgb, var(--banner-ink) 35%, var(--banner-ink2)) 26%, var(--rule-strong) 52%) border-box;
+  box-shadow: 0 16px 30px -18px rgb(0 0 0 / 0.9), 0 3px 8px -4px rgb(0 0 0 / 0.55), 0 0 26px -14px var(--banner-ink), inset 0 1px 0 rgb(255 255 255 / 0.13), inset 0 -2px 0 rgb(0 0 0 / 0.28);
+}
+@media (prefers-color-scheme: light) {
+  .banner {
+    background:
+      radial-gradient(60% 220% at 0% 50%, color-mix(in srgb, var(--banner-ink) 16%, transparent), transparent 62%) padding-box,
+      linear-gradient(180deg, var(--surface) 0%, var(--surface) 45%, var(--surface-2) 100%) padding-box,
+      linear-gradient(96deg, var(--banner-ink) 0%, color-mix(in srgb, var(--banner-ink) 35%, var(--banner-ink2)) 26%, var(--rule-strong) 52%) border-box;
+    box-shadow: 0 14px 26px -18px rgb(30 40 80 / 0.55), 0 2px 6px -3px rgb(30 40 80 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -2px 0 rgb(30 40 80 / 0.08);
+  }
+}
+.banner .bn-ic { flex: none; width: 44px; height: 44px; margin-block: -5px; }
+.banner .bn-ic:not(.ic-art) { padding: 8px; color: var(--banner-ink); }
+.banner .bw { flex: 1 1 9em; min-width: 0; max-width: max-content; margin: -3px 0; font: 400 14px/20px var(--brand); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); text-wrap: balance; }
+.banner .bw b { font-weight: 400; color: color-mix(in srgb, var(--banner-ink) 82%, var(--ink)); text-shadow: 0 0 16px color-mix(in srgb, var(--banner-ink) 55%, transparent); }
+@media (prefers-color-scheme: light) { .banner .bw b { text-shadow: none; } }
+.banner .beta { margin-left: 0.5rem; font-family: var(--font); letter-spacing: 0; text-transform: none; }
+.bn-ctl { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 10px; margin-left: auto; }
+.view-head > .vh-line { display: block; margin: 10px 4px 0; }
+/* Phones: the sidebar is a strip that may have scrolled past the open place, so the banner names it (and the part) above the phrase */
+@media (max-width: 860px) {
+  .banner h2.vh { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; clip-path: none; white-space: normal; flex-basis: 100%; order: -1; font: 600 11px/1.4 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+}
+.bw-parts .w:not(.w-ck-img) { display: none; }
+@supports selector(:has(*)) {
+  #ai-studio:has(#ck-3d:checked, #ck-canvas:checked, #ck-doc:checked, #ck-code:checked, #ck-audio:checked, #ck-vid:checked, #ck-keys:checked) .bw-parts .w-ck-img { display: none; }
+  #ai-studio:has(#ck-3d:checked) .bw-parts .w-ck-3d,
+  #ai-studio:has(#ck-canvas:checked) .bw-parts .w-ck-canvas,
+  #ai-studio:has(#ck-doc:checked) .bw-parts .w-ck-doc,
+  #ai-studio:has(#ck-code:checked) .bw-parts .w-ck-code,
+  #ai-studio:has(#ck-audio:checked) .bw-parts .w-ck-audio,
+  #ai-studio:has(#ck-vid:checked) .bw-parts .w-ck-vid,
+  #ai-studio:has(#ck-keys:checked) .bw-parts .w-ck-keys { display: inline; }
+}
 .crumb { display: none; }
 .crumb::before { content: "·"; margin: 0 0.55em; color: var(--ink-3); }
-.vh-line { flex: 1 1 18rem; color: var(--ink-2); font-size: 0.9rem; line-height: 1.5; }
-/* Download and Questions are the website's own pages, so their headings stay large. */
-#download .view-head h2, #faq .view-head h2 { font: 600 1.4rem/1.3 var(--font-display); letter-spacing: 0; text-transform: none; color: var(--ink); }
+.vh-line { color: var(--ink-2); font-size: 0.9rem; line-height: 1.5; }
 .in-app { font-size: 12px; font-weight: 600; color: var(--ink-3); }
 .demo-tag { color: var(--ink-2); border: 1px solid var(--rule-strong); padding: 0.05rem 0.55rem; border-radius: 999px; }
 .view .intro { color: var(--ink-2); font-size: 1rem; }
@@ -226,7 +257,13 @@ main { grid-area: main; position: relative; z-index: 1; min-width: 0; min-height
 /* The title bar's Map and the chips of the last places (0.8.38): decoration only, like the app's, a picture of it. */
 .ws-map { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; font-size: 0.85rem; color: var(--ink-3); }
 .ws-map > * { padding: 0.2rem 0.6rem; border-radius: 0.6rem; border: 1px solid var(--rule); }
-.ws-map b { background: linear-gradient(100deg, #7c3aed, #0277bd); color: #fff; border-color: transparent; font-weight: 700; }
+/* the app's two black arrows: the frame lights up only where there is a screen to go to (navArrows.css) */
+.ws-map > i { display: grid; place-items: center; padding: 0; border: 0; font-style: normal; }
+.ws-map .nav-ar svg { overflow: visible; filter: drop-shadow(0 0 4px var(--arrow-frame)); }
+.ws-map .nav-ar path { fill: #000; stroke: var(--arrow-frame); stroke-width: 2.1; stroke-linejoin: round; }
+.ws-map .nav-ar.off svg { filter: none; }
+.ws-map .nav-ar.off path { stroke: var(--arrow-off); }
+.ws-map .nav-more { padding-inline: 0.15rem; color: var(--ink-2); }
 .ws-map .on { color: var(--ink); border-color: #38bdf8; box-shadow: 0 0 10px rgb(56 189 248 / 0.28); font-weight: 600; }
 .ws-panes { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: minmax(11rem, auto); }
 .wp { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.9rem 1rem; min-width: 0; border-left: 2px solid var(--accent-line); border-top: 2px solid var(--accent-line); margin: -2px 0 0 -2px; }

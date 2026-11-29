@@ -1,4 +1,4 @@
-/* sAInmore website: one stylesheet, no external requests.
+/* sainmore website: one stylesheet, no external requests.
    Fonts: the app's own: Segoe UI Variable from Windows for text (nothing downloaded), Audiowide (SIL OFL, self-hosted) for the name and the sidebar. */
 
 @font-face {
@@ -45,6 +45,8 @@
   --dot: rgb(76 91 212 / 0.6); --tline: rgb(76 91 212 / 0.5); --light: #4c5bd4;
   --frame: rgb(76 91 212 / 0.38); --frame-glow: rgb(76 91 212 / 0.16); --card-glow: rgb(76 91 212 / 0.45); --hover: rgb(76 91 212 / 0.75);
   --cyan-soft: #394494;     /* the small heading on a screen's header card */
+  --banner-ink: #0e7490; --banner-ink2: #7c6cf6;   /* a screen's banner: the app's cyan, darker so it reads on light */
+  --arrow-frame: #7c6cf6; --arrow-off: #6b7280;
   --card-a: #ffffff; --card-b: #efefef; --card-edge: rgb(22 24 29 / 0.14);
   --card-hi: inset 0 1px 0 rgb(255 255 255 / 0.7); --card-shadow: 0 22px 30px -24px rgb(0 0 0 / 0.2);
   --lit-shadow: 0 5px 8px -5px rgb(0 0 0 / 0.3);
@@ -95,6 +97,8 @@
     --dot: rgb(56 189 248 / 0.6); --tline: rgb(56 189 248 / 0.5); --light: #7dd3fc;
     --frame: rgb(139 92 246 / 0.35); --frame-glow: rgb(139 92 246 / 0.16); --card-glow: rgb(56 189 248 / 0.5); --hover: rgb(56 189 248 / 0.75);
     --cyan-soft: #7dd3fc;
+    --banner-ink: #22d3ee; --banner-ink2: #a98cff;
+    --arrow-frame: #a78bfa; --arrow-off: #52525b;
     --card-a: #0e1221; --card-b: #070a14; --card-edge: rgb(255 255 255 / 0.07);
     --card-hi: inset 0 1px 0 rgb(255 255 255 / 0.06); --card-shadow: 0 62px 68px -40px rgb(0 0 0 / 0.7);
     --lit-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.4);

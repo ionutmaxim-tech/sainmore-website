@@ -1,6 +1,6 @@
 # sainmore.com
 
-Static website for **sAInmore** (super AI & more), served by GitHub Pages.
+Static website for **sainmore** (super AI & more), served by GitHub Pages.
 
 - Plain HTML + CSS, no cookies, no external requests. The only script is `js/sainmore-logo.js`, which draws the hero logo (it makes no request and stores nothing); without JavaScript the logo is a still picture.
 - `index.html`: home page. `privacy.html`: privacy notice (site + app).
