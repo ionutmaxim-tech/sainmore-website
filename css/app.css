@@ -166,13 +166,13 @@ main { grid-area: main; position: relative; z-index: 1; min-width: 0; min-height
   .view + .view { border-top: 0; }
 
   /* the current screen in the sidebar, drawn like aria-current above */
-  body:has(#setup:target) a[data-v="setup"], body:has(#projects:target) a[data-v="projects"], body:has(#workspace:target) a[data-v="workspace"],
+  body:has(#app-home:target) a[data-v="app-home"], body:has(#setup:target) a[data-v="setup"], body:has(#projects:target) a[data-v="projects"], body:has(#workspace:target) a[data-v="workspace"],
   body:has(#compare:target) a[data-v="compare"], body:has(#ai-studio:target) a[data-v="ai-studio"], body:has(#creator:target) a[data-v="creator"],
   body:has(#library:target) a[data-v="library"], body:has(#deepdive:target) a[data-v="deepdive"],
   body:has(#prompts:target) a[data-v="prompts"], body:has(#assistants:target) a[data-v="assistants"],
   body:has(#automations:target) a[data-v="automations"], body:has(#translate:target, #summarise:target) a[data-v="deepdive"],
   body:has(#faq:target, #faq :target) a[data-v="faq"] { border-color: transparent; background: var(--ink); color: var(--canvas); font-weight: 700; box-shadow: 0 0 22px var(--card-glow); }
-  body:has(#setup:target) a[data-v="setup"] .n, body:has(#projects:target) a[data-v="projects"] .n, body:has(#workspace:target) a[data-v="workspace"] .n,
+  body:has(#app-home:target) a[data-v="app-home"] .n, body:has(#setup:target) a[data-v="setup"] .n, body:has(#projects:target) a[data-v="projects"] .n, body:has(#workspace:target) a[data-v="workspace"] .n,
   body:has(#compare:target) a[data-v="compare"] .n, body:has(#ai-studio:target) a[data-v="ai-studio"] .n, body:has(#creator:target) a[data-v="creator"] .n,
   body:has(#library:target) a[data-v="library"] .n, body:has(#deepdive:target) a[data-v="deepdive"] .n,
   body:has(#prompts:target) a[data-v="prompts"] .n, body:has(#assistants:target) a[data-v="assistants"] .n,
