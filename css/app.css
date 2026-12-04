@@ -31,6 +31,7 @@ body {
 .tb-help { position: relative; z-index: 30; margin-left: auto; margin-right: 6px; }
 .tb-q { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; color: var(--ink-2); }
 .tb-q:hover { background: var(--surface-2); color: var(--ink); }
+.tb-q .ic.ic-art { width: 22px; height: 22px; }
 .tb-menu { opacity: 0; pointer-events: none; position: absolute; top: 100%; right: 0; width: 200px; padding: 6px; border: 1px solid var(--rule-strong); border-radius: 12px; background: var(--surface); box-shadow: 0 12px 32px rgb(0 0 0 / 0.35); }
 .tb-help::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 8px; }
 .tb-help:hover .tb-menu, .tb-help:has(:focus-visible) .tb-menu { opacity: 1; pointer-events: auto; }
@@ -62,6 +63,9 @@ body {
 .side-nav a > .ic { width: 20px; height: 20px; margin: 0 2px; }
 /* The app's glossy place pictures (sprite p-*): drawn with their own colours, so none of .ic's line settings apply. */
 .ic.ic-art { width: 24px; height: 24px; fill: #000; stroke: none; stroke-width: 1; }
+/* Since 0.8.50 every colour in the pictures is a role taken from the look (placeDrawings.ts): the accent, the gold and the ok green. These are the Standard look's. */
+.sprite-art, .ic.ic-art { --color-accent: #4c5bd4; --color-gold: #a86a06; --color-ok: #18864f; }
+@media (prefers-color-scheme: dark) { .sprite-art, .ic.ic-art { --color-accent: #8e9dff; --color-gold: #e6b450; --color-ok: #4cc38a; } }
 .side-nav a > .ic.ic-art { width: 24px; height: 24px; margin: 0; }
 .side-nav .sn { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 /* The number of parts and the arrow at the right of a card */
