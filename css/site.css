@@ -57,7 +57,9 @@
   --dot: rgb(76 91 212 / 0.6); --tline: rgb(76 91 212 / 0.5); --light: #4c5bd4;
   --frame: rgb(76 91 212 / 0.38); --frame-glow: rgb(76 91 212 / 0.16); --card-glow: rgb(76 91 212 / 0.45); --hover: rgb(76 91 212 / 0.75);
   --cyan-soft: #394494;     /* the small heading on a screen's header card */
-  --banner-ink: #0e7490; --banner-ink2: #7c6cf6;   /* a screen's banner: the app's cyan, darker so it reads on light */
+  --banner-ink: #4c5bd4; --banner-words: #3a4597;   /* a screen's banner (Standard's calm banner, v0.8.51): the page's accent on its edge, and the shade the app works out for it as words */
+  --drawn-surface: #ffffff; --drawn-raised: #eef0f3; --drawn-line: #cbd0d8; --drawn-ink: #16181d;   /* Compare, Home and Sound Studio: the page's own surfaces in light */
+  --signal: #1c7686;        /* those screens' signal colour (the app's cyan #22d3ee, made readable on light), for their banner pictures */
   --arrow-frame: #7c6cf6; --arrow-off: #6b7280;
   --card-a: #ffffff; --card-b: #efefef; --card-edge: rgb(22 24 29 / 0.14);
   --card-hi: inset 0 1px 0 rgb(255 255 255 / 0.7); --card-shadow: 0 22px 30px -24px rgb(0 0 0 / 0.2);
@@ -111,7 +113,9 @@
     --dot: rgb(56 189 248 / 0.6); --tline: rgb(56 189 248 / 0.5); --light: #7dd3fc;
     --frame: rgb(139 92 246 / 0.35); --frame-glow: rgb(139 92 246 / 0.16); --card-glow: rgb(56 189 248 / 0.5); --hover: rgb(56 189 248 / 0.75);
     --cyan-soft: #7dd3fc;
-    --banner-ink: #22d3ee; --banner-ink2: #a98cff;
+    --banner-ink: #a78bfa; --banner-words: #ab90fa;
+    --drawn-surface: #0d1420; --drawn-raised: #121b2b; --drawn-line: #2b3a52; --drawn-ink: #e7eefc;   /* the app's drawn graphite surfaces (soundLook.css) */
+    --signal: #22d3ee;
     --arrow-frame: #a78bfa; --arrow-off: #52525b;
     --card-a: #0e1221; --card-b: #070a14; --card-edge: rgb(255 255 255 / 0.07);
     --card-hi: inset 0 1px 0 rgb(255 255 255 / 0.06); --card-shadow: 0 62px 68px -40px rgb(0 0 0 / 0.7);
