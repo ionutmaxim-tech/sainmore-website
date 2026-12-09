@@ -53,9 +53,12 @@ body {
 .side-nav { display: flex; flex-direction: column; flex: 1; }
 .side-nav > ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .side-nav li { margin: 0; max-width: none; }
-.side-label { display: block; height: 0; margin: 6px 0; padding: 0; border-top: 1px solid var(--rule); overflow: hidden; font-size: 0; line-height: 0; color: transparent; max-width: none; }
+/* A group’s heading (GroupHeading.tsx at v0.8.51): 18 px high, small upper case in the heading font, half the accent */
+.side-label { display: flex; align-items: center; height: 18px; margin: 6px 0 2px; padding: 0 8px; max-width: none; font: 400 9.5px/1 var(--brand); letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; color: color-mix(in srgb, var(--accent) 50%, var(--ink-2)); }
+/* On the light sidebar that mix is too faint for small text (4.1:1 measured), so the half that is not accent is the darkest ink */
+@media (prefers-color-scheme: light) { .side-label { color: color-mix(in srgb, var(--accent) 50%, var(--ink)); } }
 .side-nav a {
-  position: relative; display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 6px 8px;
+  position: relative; display: flex; align-items: center; gap: 10px; min-height: 32px; padding: 3px 8px;
   border: 1px solid var(--rule); border-radius: 12px; background: var(--side-card);
   color: var(--ink-2); font-size: 12.5px; line-height: 1.3; text-decoration: none;
 }
@@ -81,6 +84,8 @@ body {
 .side-nav > ul:nth-last-of-type(2) { margin-bottom: 12px; }
 /* The bottom of the sidebar, under a thin line; it stays in view while the places above it scroll, as the app keeps its Menu there */
 .side-nav > ul.side-foot { position: sticky; bottom: 0; z-index: 1; margin-top: auto; padding: 8px 0 12px; border-top: 1px solid var(--rule); background: var(--win); }
+/* With the app’s seventeen rows the list can be taller than the window: the rows scroll under the pinned foot, and a short fade above it says there is more (the app has an arrow there) */
+@media (min-width: 861px) { .side-nav > ul.side-foot::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 18px; background: linear-gradient(to bottom, transparent, var(--win)); pointer-events: none; } }
 .side-nav a.side-dl { border-color: transparent; background: linear-gradient(100deg, var(--lit-from), var(--lit-to)); color: var(--on-lit); font-weight: 600; box-shadow: 0 0 16px var(--frame-glow); }
 .side-nav a.side-dl:hover { color: var(--on-lit); filter: brightness(1.08); }
 /* The current place: the light card (the text colour with the page colour on it) and its glow */
@@ -138,16 +143,16 @@ main { grid-area: main; position: relative; z-index: 1; min-width: 0; min-height
 @media (max-width: 860px) {
   .banner h2.vh { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; clip-path: none; white-space: normal; flex-basis: 100%; order: -1; font: 600 11px/1.4 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
 }
-.bw-parts .w:not(.w-ck-img) { display: none; }
+.bw-parts .w:not(:first-child) { display: none; }
 @supports selector(:has(*)) {
-  #ai-studio:has(#ck-3d:checked, #ck-canvas:checked, #ck-doc:checked, #ck-code:checked, #ck-audio:checked, #ck-vid:checked, #ck-keys:checked) .bw-parts .w-ck-img { display: none; }
-  #ai-studio:has(#ck-3d:checked) .bw-parts .w-ck-3d,
-  #ai-studio:has(#ck-canvas:checked) .bw-parts .w-ck-canvas,
-  #ai-studio:has(#ck-doc:checked) .bw-parts .w-ck-doc,
-  #ai-studio:has(#ck-code:checked) .bw-parts .w-ck-code,
-  #ai-studio:has(#ck-audio:checked) .bw-parts .w-ck-audio,
-  #ai-studio:has(#ck-vid:checked) .bw-parts .w-ck-vid,
-  #ai-studio:has(#ck-keys:checked) .bw-parts .w-ck-keys { display: inline; }
+  .cr:has(#ck-canvas:checked, #ck-keys:checked, #ck-3d:checked, #vd-keys:checked, #sd-keys:checked, #ck-code:checked, #wr-keys:checked) .bw-parts .w:first-child { display: none; }
+  .cr:has(#ck-canvas:checked) .bw-parts .w-ck-canvas,
+  .cr:has(#ck-keys:checked) .bw-parts .w-ck-keys,
+  .cr:has(#ck-3d:checked) .bw-parts .w-ck-3d,
+  .cr:has(#vd-keys:checked) .bw-parts .w-vd-keys,
+  .cr:has(#sd-keys:checked) .bw-parts .w-sd-keys,
+  .cr:has(#ck-code:checked) .bw-parts .w-ck-code,
+  .cr:has(#wr-keys:checked) .bw-parts .w-wr-keys { display: inline; }
 }
 .crumb { display: none; }
 .crumb::before { content: "·"; margin: 0 0.55em; color: var(--ink-3); }
@@ -171,13 +176,15 @@ main { grid-area: main; position: relative; z-index: 1; min-width: 0; min-height
 
   /* the current screen in the sidebar, drawn like aria-current above */
   body:has(#app-home:target) a[data-v="app-home"], body:has(#setup:target) a[data-v="setup"], body:has(#projects:target) a[data-v="projects"], body:has(#workspace:target) a[data-v="workspace"],
-  body:has(#compare:target) a[data-v="compare"], body:has(#ai-studio:target) a[data-v="ai-studio"], body:has(#creator:target) a[data-v="creator"],
+  body:has(#compare:target) a[data-v="compare"],
+  body:has(#images:target, #ai-studio:target) a[data-v="images"], body:has(#video:target) a[data-v="video"], body:has(#sound:target) a[data-v="sound"], body:has(#writing:target) a[data-v="writing"], body:has(#posts:target, #creator:target) a[data-v="posts"], body:has(#products:target) a[data-v="products"], body:has(#shop:target) a[data-v="shop"],
   body:has(#library:target) a[data-v="library"], body:has(#deepdive:target) a[data-v="deepdive"],
   body:has(#prompts:target) a[data-v="prompts"], body:has(#assistants:target) a[data-v="assistants"],
   body:has(#automations:target) a[data-v="automations"], body:has(#translate:target, #summarise:target) a[data-v="deepdive"],
   body:has(#faq:target, #faq :target) a[data-v="faq"] { border-color: transparent; background: var(--ink); color: var(--canvas); font-weight: 700; box-shadow: 0 0 22px var(--card-glow); }
   body:has(#app-home:target) a[data-v="app-home"] .n, body:has(#setup:target) a[data-v="setup"] .n, body:has(#projects:target) a[data-v="projects"] .n, body:has(#workspace:target) a[data-v="workspace"] .n,
-  body:has(#compare:target) a[data-v="compare"] .n, body:has(#ai-studio:target) a[data-v="ai-studio"] .n, body:has(#creator:target) a[data-v="creator"] .n,
+  body:has(#compare:target) a[data-v="compare"] .n,
+  body:has(#images:target, #ai-studio:target) a[data-v="images"] .n, body:has(#video:target) a[data-v="video"] .n, body:has(#sound:target) a[data-v="sound"] .n, body:has(#writing:target) a[data-v="writing"] .n, body:has(#posts:target, #creator:target) a[data-v="posts"] .n, body:has(#products:target) a[data-v="products"] .n, body:has(#shop:target) a[data-v="shop"] .n,
   body:has(#library:target) a[data-v="library"] .n, body:has(#deepdive:target) a[data-v="deepdive"] .n,
   body:has(#prompts:target) a[data-v="prompts"] .n, body:has(#assistants:target) a[data-v="assistants"] .n,
   body:has(#automations:target) a[data-v="automations"] .n, body:has(#translate:target, #summarise:target) a[data-v="deepdive"] .n { color: var(--canvas); }
@@ -224,8 +231,8 @@ main { grid-area: main; position: relative; z-index: 1; min-width: 0; min-height
 .hbtn { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 11px; background: var(--side-card); color: var(--ink-2); font-size: 13px; cursor: pointer; }
 .hbtn .ic { width: 15px; height: 15px; }
 .hbtn:hover { border-color: var(--hover); color: var(--ink); }
-.view:has(#pc-hist:checked) label[for=pc-hist], .view:has(#pc-board:checked) label[for=pc-board], .view:has(#pc-keys:checked) label[for=pc-keys], .view:has(#ck-files:checked) label[for=ck-files], .view:has(#ck-keys:checked) label[for=ck-keys] { border-color: transparent; background: linear-gradient(100deg, var(--lit-from), var(--lit-to)); color: var(--on-lit); }
-.view:has(#pc-hist:focus-visible) label[for=pc-hist], .view:has(#pc-board:focus-visible) label[for=pc-board], .view:has(#pc-keys:focus-visible) label[for=pc-keys], .view:has(#ck-files:focus-visible) label[for=ck-files], .view:has(#ck-keys:focus-visible) label[for=ck-keys] { outline: 2px solid var(--focus); outline-offset: 1px; }
+.view:has(#pc-hist:checked) label[for=pc-hist], .view:has(#pc-board:checked) label[for=pc-board], .view:has(#pc-keys:checked) label[for=pc-keys], .view:has(#ck-files:checked) label[for=ck-files], .view:has(#ck-keys:checked) label[for=ck-keys], .view:has(#vd-files:checked) label[for=vd-files], .view:has(#vd-keys:checked) label[for=vd-keys], .view:has(#sd-files:checked) label[for=sd-files], .view:has(#sd-keys:checked) label[for=sd-keys], .view:has(#wr-files:checked) label[for=wr-files], .view:has(#wr-keys:checked) label[for=wr-keys] { border-color: transparent; background: linear-gradient(100deg, var(--lit-from), var(--lit-to)); color: var(--on-lit); }
+.view:has(#pc-hist:focus-visible) label[for=pc-hist], .view:has(#pc-board:focus-visible) label[for=pc-board], .view:has(#pc-keys:focus-visible) label[for=pc-keys], .view:has(#ck-files:focus-visible) label[for=ck-files], .view:has(#ck-keys:focus-visible) label[for=ck-keys], .view:has(#vd-files:focus-visible) label[for=vd-files], .view:has(#vd-keys:focus-visible) label[for=vd-keys], .view:has(#sd-files:focus-visible) label[for=sd-files], .view:has(#sd-keys:focus-visible) label[for=sd-keys], .view:has(#wr-files:focus-visible) label[for=wr-files], .view:has(#wr-keys:focus-visible) label[for=wr-keys] { outline: 2px solid var(--focus); outline-offset: 1px; }
 .parts-rule { display: block; height: 1px; margin: 4px 10px; background: var(--rule); }
 .p-more { display: none; margin: 1.5rem 0 1rem; padding: 1rem 1.25rem 1.25rem; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); }
 .p-more h3 { margin: 0 0 0.5rem; font-size: 15px; font-weight: 600; }
@@ -235,7 +242,7 @@ main { grid-area: main; position: relative; z-index: 1; min-width: 0; min-height
 .lab:has(#pc-board:checked) .p-board, .lab:has(#pc-keys:checked) .p-keys { display: block; }
 .cr:not(:has(#ck-img:checked, #ck-vid:checked)) .p-demo { display: none; }
 .cr:has(#ck-canvas:checked) .p-canvas, .cr:has(#ck-3d:checked) .p-3d, .cr:has(#ck-doc:checked) .p-doc, .cr:has(#ck-code:checked) .p-code,
-.cr:has(#ck-audio:checked) .p-audio, .cr:has(#ck-files:checked) .p-files, .cr:has(#ck-keys:checked) .p-keys { display: block; }
+.cr:has(#ck-audio:checked) .p-audio, .cr:has(#ck-files:checked, #vd-files:checked, #sd-files:checked, #wr-files:checked) .p-files, .cr:has(#ck-keys:checked, #vd-keys:checked, #sd-keys:checked, #wr-keys:checked) .p-keys { display: block; }
 
 /* ---------- Mock app window ---------- */
 .mock { margin: 1.5rem 0 1rem; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
@@ -342,8 +349,8 @@ main { grid-area: main; position: relative; z-index: 1; min-width: 0; min-height
   border-radius: 8px; border: 1px dashed var(--rule); color: var(--ink-2); font-weight: 700;
   background: linear-gradient(135deg, var(--peri-soft), var(--surface-2));
 }
-.cr:has(#cs1:checked) .frame { aspect-ratio: 1 / 1; width: 75%; }
-.cr:has(#cs3:checked) .frame { aspect-ratio: 9 / 16; width: 50%; }
+.cr:has(#cs1:checked, #cw1:checked) .frame { aspect-ratio: 1 / 1; width: 75%; }
+.cr:has(#cs3:checked, #cw3:checked) .frame { aspect-ratio: 9 / 16; width: 50%; }
 .cr .cr-vid-only { display: none; }
 .cr:has(#ck-vid:checked) .cr-vid-only { display: flex; }
 .cr:has(#ck-vid:checked) .frame .cr-vid-only { display: inline; }
@@ -438,8 +445,8 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
 .frame-fig figcaption, .credit { margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--ink-3); }
 .credit { padding: 0 1.1rem 0.9rem; max-width: none; }
 .frame-fig .other-shape { display: none; }
-.cr:has(#cs1:checked, #cs3:checked) .frame-fig .pic { display: none; }
-.cr:has(#cs1:checked, #cs3:checked) .frame-fig .other-shape { display: grid; }
+.cr:has(#cs1:checked, #cs3:checked, #cw1:checked, #cw3:checked) .frame-fig .pic { display: none; }
+.cr:has(#cs1:checked, #cs3:checked, #cw1:checked, #cw3:checked) .frame-fig .other-shape { display: grid; }
 .ans ol, .ans ul { margin: 0 0 0.6rem; padding-left: 1.2em; }
 .ans li { margin: 0.25rem 0; }
 .sm .s-detail { max-height: 26rem; overflow-y: auto; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
@@ -458,15 +465,21 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
 #compare:has(#pc-hist:checked) .ab-pc-hist,
 #compare:has(#pc-board:checked) .ab-pc-board,
 #compare:has(#pc-keys:checked) .ab-pc-keys,
-#ai-studio:has(#ck-canvas:checked) .ab-ck-canvas,
-#ai-studio:has(#ck-3d:checked) .ab-ck-3d,
-#ai-studio:has(#ck-img:checked) .ab-ck-img,
-#ai-studio:has(#ck-doc:checked) .ab-ck-doc,
-#ai-studio:has(#ck-code:checked) .ab-ck-code,
-#ai-studio:has(#ck-audio:checked) .ab-ck-audio,
-#ai-studio:has(#ck-vid:checked) .ab-ck-vid,
-#ai-studio:has(#ck-files:checked) .ab-ck-files,
-#ai-studio:has(#ck-keys:checked) .ab-ck-keys,
+.cr:has(#ck-canvas:checked) .ab-ck-canvas,
+.cr:has(#ck-3d:checked) .ab-ck-3d,
+.cr:has(#ck-img:checked) .ab-ck-img,
+.cr:has(#ck-doc:checked) .ab-ck-doc,
+.cr:has(#ck-code:checked) .ab-ck-code,
+.cr:has(#ck-audio:checked) .ab-ck-audio,
+.cr:has(#ck-vid:checked) .ab-ck-vid,
+.cr:has(#ck-files:checked) .ab-ck-files,
+.cr:has(#ck-keys:checked) .ab-ck-keys,
+.cr:has(#vd-files:checked) .ab-vd-files,
+.cr:has(#vd-keys:checked) .ab-vd-keys,
+.cr:has(#sd-files:checked) .ab-sd-files,
+.cr:has(#sd-keys:checked) .ab-sd-keys,
+.cr:has(#wr-files:checked) .ab-wr-files,
+.cr:has(#wr-keys:checked) .ab-wr-keys,
 #deepdive:has(#dd-docs:checked) .ab-dd-docs,
 #deepdive:has(#dd-research:checked) .ab-dd-research,
 #library:has(#lb-all:checked) .ab-lb-all, #library:has(#lb-justmade:checked) .ab-lb-justmade,
@@ -499,8 +512,8 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
 #assistants:has(#as-new:checked) .p-as-new,
 #assistants:has(#as-mine:checked) .p-as-mine,
 #assistants:has(#as-tpl:checked) .p-as-tpl { display: block; }
-#creator:has(#cl-mult:checked) .ab-cl-mult, #creator:has(#cl-social:checked) .ab-cl-social, #creator:has(#cl-plan:checked) .ab-cl-plan, #creator:has(#cl-titles:checked) .ab-cl-titles, #creator:has(#cl-stickers:checked) .ab-cl-stickers, #creator:has(#cl-print:checked) .ab-cl-print, #creator:has(#cl-device:checked) .ab-cl-device, #creator:has(#cl-list:checked) .ab-cl-list, #creator:has(#cl-brand:checked) .ab-cl-brand, #creator:has(#cl-markets:checked) .ab-cl-markets { display: inline; }
-#creator:has(#cl-mult:checked) .p-cl-mult, #creator:has(#cl-social:checked) .p-cl-social, #creator:has(#cl-plan:checked) .p-cl-plan, #creator:has(#cl-titles:checked) .p-cl-titles, #creator:has(#cl-stickers:checked) .p-cl-stickers, #creator:has(#cl-print:checked) .p-cl-print, #creator:has(#cl-device:checked) .p-cl-device, #creator:has(#cl-list:checked) .p-cl-list, #creator:has(#cl-brand:checked) .p-cl-brand, #creator:has(#cl-markets:checked) .p-cl-markets { display: block; }
+.cl:has(#cl-mult:checked) .ab-cl-mult, .cl:has(#cl-social:checked) .ab-cl-social, .cl:has(#cl-plan:checked) .ab-cl-plan, .cl:has(#cl-titles:checked) .ab-cl-titles, .cl:has(#cl-stickers:checked) .ab-cl-stickers, .cl:has(#cl-print:checked) .ab-cl-print, .cl:has(#cl-device:checked) .ab-cl-device, .cl:has(#cl-list:checked) .ab-cl-list, .cl:has(#cl-brand:checked) .ab-cl-brand, .cl:has(#cl-markets:checked) .ab-cl-markets { display: inline; }
+.cl:has(#cl-mult:checked) .p-cl-mult, .cl:has(#cl-social:checked) .p-cl-social, .cl:has(#cl-plan:checked) .p-cl-plan, .cl:has(#cl-titles:checked) .p-cl-titles, .cl:has(#cl-stickers:checked) .p-cl-stickers, .cl:has(#cl-print:checked) .p-cl-print, .cl:has(#cl-device:checked) .p-cl-device, .cl:has(#cl-list:checked) .p-cl-list, .cl:has(#cl-brand:checked) .p-cl-brand, .cl:has(#cl-markets:checked) .p-cl-markets { display: block; }
 /* @@end generated */
 /* 0.8.40: DeepDive's Summarise and Translate parts, the Library's Knowledge part, and the Automations place. */
 #deepdive:has(#dd-summarise:checked) .ab-dd-summarise, #deepdive:has(#dd-translate:checked) .ab-dd-translate, #library:has(#lb-knowledge:checked) .ab-lb-knowledge,
@@ -550,54 +563,62 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
 @supports selector(:has(*)) {
 @media (min-width: 861px) {
   body:has(#compare:target, #compare :target) .side li[data-p="compare"],
-  body:has(#ai-studio:target, #ai-studio :target) .side li[data-p="ai-studio"],
-  body:has(#library:target, #library :target) .side li[data-p="library"],
-  body:has(#creator:target, #creator :target) .side li[data-p="creator"],
-  body:has(#deepdive:target, #deepdive :target) .side li[data-p="deepdive"],
-  body:has(#prompts:target, #prompts :target) .side li[data-p="prompts"],
   body:has(#assistants:target, #assistants :target) .side li[data-p="assistants"],
+  body:has(#images:target, #images :target) .side li[data-p="images"],
+  body:has(#video:target, #video :target) .side li[data-p="video"],
+  body:has(#sound:target, #sound :target) .side li[data-p="sound"],
+  body:has(#writing:target, #writing :target) .side li[data-p="writing"],
+  body:has(#posts:target, #posts :target) .side li[data-p="posts"],
+  body:has(#products:target, #products :target) .side li[data-p="products"],
+  body:has(#shop:target, #shop :target) .side li[data-p="shop"],
+  body:has(#deepdive:target, #deepdive :target) .side li[data-p="deepdive"],
+  body:has(#library:target, #library :target) .side li[data-p="library"],
+  body:has(#prompts:target, #prompts :target) .side li[data-p="prompts"],
   body:has(#automations:target, #automations :target) .side li[data-p="automations"] { padding: 6px; border: 1px solid var(--frame); border-radius: 16px; background: var(--side-card); box-shadow: 0 8px 28px var(--frame-glow); }
   body:has(#compare:target, #compare :target) .side li[data-p="compare"] > .tree,
-  body:has(#ai-studio:target, #ai-studio :target) .side li[data-p="ai-studio"] > .tree,
-  body:has(#library:target, #library :target) .side li[data-p="library"] > .tree,
-  body:has(#creator:target, #creator :target) .side li[data-p="creator"] > .tree,
-  body:has(#deepdive:target, #deepdive :target) .side li[data-p="deepdive"] > .tree,
-  body:has(#prompts:target, #prompts :target) .side li[data-p="prompts"] > .tree,
   body:has(#assistants:target, #assistants :target) .side li[data-p="assistants"] > .tree,
+  body:has(#images:target, #images :target) .side li[data-p="images"] > .tree,
+  body:has(#video:target, #video :target) .side li[data-p="video"] > .tree,
+  body:has(#sound:target, #sound :target) .side li[data-p="sound"] > .tree,
+  body:has(#writing:target, #writing :target) .side li[data-p="writing"] > .tree,
+  body:has(#posts:target, #posts :target) .side li[data-p="posts"] > .tree,
+  body:has(#products:target, #products :target) .side li[data-p="products"] > .tree,
+  body:has(#shop:target, #shop :target) .side li[data-p="shop"] > .tree,
+  body:has(#deepdive:target, #deepdive :target) .side li[data-p="deepdive"] > .tree,
+  body:has(#library:target, #library :target) .side li[data-p="library"] > .tree,
+  body:has(#prompts:target, #prompts :target) .side li[data-p="prompts"] > .tree,
   body:has(#automations:target, #automations :target) .side li[data-p="automations"] > .tree { display: flex; }
   body:has(#compare:target, #compare :target) .side li[data-p="compare"] > a .n::after,
-  body:has(#ai-studio:target, #ai-studio :target) .side li[data-p="ai-studio"] > a .n::after,
-  body:has(#library:target, #library :target) .side li[data-p="library"] > a .n::after,
-  body:has(#creator:target, #creator :target) .side li[data-p="creator"] > a .n::after,
-  body:has(#deepdive:target, #deepdive :target) .side li[data-p="deepdive"] > a .n::after,
-  body:has(#prompts:target, #prompts :target) .side li[data-p="prompts"] > a .n::after,
   body:has(#assistants:target, #assistants :target) .side li[data-p="assistants"] > a .n::after,
+  body:has(#images:target, #images :target) .side li[data-p="images"] > a .n::after,
+  body:has(#video:target, #video :target) .side li[data-p="video"] > a .n::after,
+  body:has(#sound:target, #sound :target) .side li[data-p="sound"] > a .n::after,
+  body:has(#writing:target, #writing :target) .side li[data-p="writing"] > a .n::after,
+  body:has(#posts:target, #posts :target) .side li[data-p="posts"] > a .n::after,
+  body:has(#products:target, #products :target) .side li[data-p="products"] > a .n::after,
+  body:has(#shop:target, #shop :target) .side li[data-p="shop"] > a .n::after,
+  body:has(#deepdive:target, #deepdive :target) .side li[data-p="deepdive"] > a .n::after,
+  body:has(#library:target, #library :target) .side li[data-p="library"] > a .n::after,
+  body:has(#prompts:target, #prompts :target) .side li[data-p="prompts"] > a .n::after,
   body:has(#automations:target, #automations :target) .side li[data-p="automations"] > a .n::after { content: "▾"; }
   body:has(#pc-ask:checked) .tree label[for="pc-ask"],
   body:has(#pc-flow:checked) .tree label[for="pc-flow"],
   body:has(#pc-bench:checked) .tree label[for="pc-bench"],
   body:has(#pc-ext:checked) .tree label[for="pc-ext"],
   body:has(#pc-arena:checked) .tree label[for="pc-arena"],
+  body:has(#as-new:checked) .tree label[for="as-new"],
+  body:has(#as-mine:checked) .tree label[for="as-mine"],
+  body:has(#as-tpl:checked) .tree label[for="as-tpl"],
   body:has(#ck-img:checked) .tree label[for="ck-img"],
-  body:has(#ck-vid:checked) .tree label[for="ck-vid"],
-  body:has(#ck-audio:checked) .tree label[for="ck-audio"],
-  body:has(#ck-3d:checked) .tree label[for="ck-3d"],
   body:has(#ck-canvas:checked) .tree label[for="ck-canvas"],
+  body:has(#ck-vid:checked) .tree label[for="ck-vid"],
+  body:has(#ck-3d:checked) .tree label[for="ck-3d"],
+  body:has(#ck-audio:checked) .tree label[for="ck-audio"],
   body:has(#ck-doc:checked) .tree label[for="ck-doc"],
   body:has(#ck-code:checked) .tree label[for="ck-code"],
-  body:has(#lb-justmade:checked) .tree label[for="lb-justmade"],
-  body:has(#lb-all:checked) .tree label[for="lb-all"],
-  body:has(#lb-recent:checked) .tree label[for="lb-recent"],
-  body:has(#lb-fav:checked) .tree label[for="lb-fav"],
-  body:has(#lb-pocket:checked) .tree label[for="lb-pocket"],
-  body:has(#lb-dl:checked) .tree label[for="lb-dl"],
-  body:has(#lb-web:checked) .tree label[for="lb-web"],
-  body:has(#lb-copies:checked) .tree label[for="lb-copies"],
-  body:has(#lb-bin:checked) .tree label[for="lb-bin"],
-  body:has(#lb-knowledge:checked) .tree label[for="lb-knowledge"],
-  body:has(#cl-mult:checked) .tree label[for="cl-mult"],
   body:has(#cl-social:checked) .tree label[for="cl-social"],
   body:has(#cl-plan:checked) .tree label[for="cl-plan"],
+  body:has(#cl-mult:checked) .tree label[for="cl-mult"],
   body:has(#cl-titles:checked) .tree label[for="cl-titles"],
   body:has(#cl-stickers:checked) .tree label[for="cl-stickers"],
   body:has(#cl-print:checked) .tree label[for="cl-print"],
@@ -609,12 +630,19 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
   body:has(#dd-research:checked) .tree label[for="dd-research"],
   body:has(#dd-summarise:checked) .tree label[for="dd-summarise"],
   body:has(#dd-translate:checked) .tree label[for="dd-translate"],
+  body:has(#lb-justmade:checked) .tree label[for="lb-justmade"],
+  body:has(#lb-all:checked) .tree label[for="lb-all"],
+  body:has(#lb-recent:checked) .tree label[for="lb-recent"],
+  body:has(#lb-fav:checked) .tree label[for="lb-fav"],
+  body:has(#lb-pocket:checked) .tree label[for="lb-pocket"],
+  body:has(#lb-dl:checked) .tree label[for="lb-dl"],
+  body:has(#lb-web:checked) .tree label[for="lb-web"],
+  body:has(#lb-copies:checked) .tree label[for="lb-copies"],
+  body:has(#lb-bin:checked) .tree label[for="lb-bin"],
+  body:has(#lb-knowledge:checked) .tree label[for="lb-knowledge"],
   body:has(#pr-mine:checked) .tree label[for="pr-mine"],
   body:has(#pr-start:checked) .tree label[for="pr-start"],
   body:has(#pr-guides:checked) .tree label[for="pr-guides"],
-  body:has(#as-new:checked) .tree label[for="as-new"],
-  body:has(#as-mine:checked) .tree label[for="as-mine"],
-  body:has(#as-tpl:checked) .tree label[for="as-tpl"],
   body:has(#au-mine:checked) .tree label[for="au-mine"],
   body:has(#au-inbox:checked) .tree label[for="au-inbox"],
   body:has(#au-hist:checked) .tree label[for="au-hist"],
@@ -625,26 +653,19 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
   body:has(#pc-bench:checked) .tree label[for="pc-bench"]::before,
   body:has(#pc-ext:checked) .tree label[for="pc-ext"]::before,
   body:has(#pc-arena:checked) .tree label[for="pc-arena"]::before,
+  body:has(#as-new:checked) .tree label[for="as-new"]::before,
+  body:has(#as-mine:checked) .tree label[for="as-mine"]::before,
+  body:has(#as-tpl:checked) .tree label[for="as-tpl"]::before,
   body:has(#ck-img:checked) .tree label[for="ck-img"]::before,
-  body:has(#ck-vid:checked) .tree label[for="ck-vid"]::before,
-  body:has(#ck-audio:checked) .tree label[for="ck-audio"]::before,
-  body:has(#ck-3d:checked) .tree label[for="ck-3d"]::before,
   body:has(#ck-canvas:checked) .tree label[for="ck-canvas"]::before,
+  body:has(#ck-vid:checked) .tree label[for="ck-vid"]::before,
+  body:has(#ck-3d:checked) .tree label[for="ck-3d"]::before,
+  body:has(#ck-audio:checked) .tree label[for="ck-audio"]::before,
   body:has(#ck-doc:checked) .tree label[for="ck-doc"]::before,
   body:has(#ck-code:checked) .tree label[for="ck-code"]::before,
-  body:has(#lb-justmade:checked) .tree label[for="lb-justmade"]::before,
-  body:has(#lb-all:checked) .tree label[for="lb-all"]::before,
-  body:has(#lb-recent:checked) .tree label[for="lb-recent"]::before,
-  body:has(#lb-fav:checked) .tree label[for="lb-fav"]::before,
-  body:has(#lb-pocket:checked) .tree label[for="lb-pocket"]::before,
-  body:has(#lb-dl:checked) .tree label[for="lb-dl"]::before,
-  body:has(#lb-web:checked) .tree label[for="lb-web"]::before,
-  body:has(#lb-copies:checked) .tree label[for="lb-copies"]::before,
-  body:has(#lb-bin:checked) .tree label[for="lb-bin"]::before,
-  body:has(#lb-knowledge:checked) .tree label[for="lb-knowledge"]::before,
-  body:has(#cl-mult:checked) .tree label[for="cl-mult"]::before,
   body:has(#cl-social:checked) .tree label[for="cl-social"]::before,
   body:has(#cl-plan:checked) .tree label[for="cl-plan"]::before,
+  body:has(#cl-mult:checked) .tree label[for="cl-mult"]::before,
   body:has(#cl-titles:checked) .tree label[for="cl-titles"]::before,
   body:has(#cl-stickers:checked) .tree label[for="cl-stickers"]::before,
   body:has(#cl-print:checked) .tree label[for="cl-print"]::before,
@@ -656,12 +677,19 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
   body:has(#dd-research:checked) .tree label[for="dd-research"]::before,
   body:has(#dd-summarise:checked) .tree label[for="dd-summarise"]::before,
   body:has(#dd-translate:checked) .tree label[for="dd-translate"]::before,
+  body:has(#lb-justmade:checked) .tree label[for="lb-justmade"]::before,
+  body:has(#lb-all:checked) .tree label[for="lb-all"]::before,
+  body:has(#lb-recent:checked) .tree label[for="lb-recent"]::before,
+  body:has(#lb-fav:checked) .tree label[for="lb-fav"]::before,
+  body:has(#lb-pocket:checked) .tree label[for="lb-pocket"]::before,
+  body:has(#lb-dl:checked) .tree label[for="lb-dl"]::before,
+  body:has(#lb-web:checked) .tree label[for="lb-web"]::before,
+  body:has(#lb-copies:checked) .tree label[for="lb-copies"]::before,
+  body:has(#lb-bin:checked) .tree label[for="lb-bin"]::before,
+  body:has(#lb-knowledge:checked) .tree label[for="lb-knowledge"]::before,
   body:has(#pr-mine:checked) .tree label[for="pr-mine"]::before,
   body:has(#pr-start:checked) .tree label[for="pr-start"]::before,
   body:has(#pr-guides:checked) .tree label[for="pr-guides"]::before,
-  body:has(#as-new:checked) .tree label[for="as-new"]::before,
-  body:has(#as-mine:checked) .tree label[for="as-mine"]::before,
-  body:has(#as-tpl:checked) .tree label[for="as-tpl"]::before,
   body:has(#au-mine:checked) .tree label[for="au-mine"]::before,
   body:has(#au-inbox:checked) .tree label[for="au-inbox"]::before,
   body:has(#au-hist:checked) .tree label[for="au-hist"]::before,
@@ -672,26 +700,19 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
   body:has(#pc-bench:checked) .tree label[for="pc-bench"]::after,
   body:has(#pc-ext:checked) .tree label[for="pc-ext"]::after,
   body:has(#pc-arena:checked) .tree label[for="pc-arena"]::after,
+  body:has(#as-new:checked) .tree label[for="as-new"]::after,
+  body:has(#as-mine:checked) .tree label[for="as-mine"]::after,
+  body:has(#as-tpl:checked) .tree label[for="as-tpl"]::after,
   body:has(#ck-img:checked) .tree label[for="ck-img"]::after,
-  body:has(#ck-vid:checked) .tree label[for="ck-vid"]::after,
-  body:has(#ck-audio:checked) .tree label[for="ck-audio"]::after,
-  body:has(#ck-3d:checked) .tree label[for="ck-3d"]::after,
   body:has(#ck-canvas:checked) .tree label[for="ck-canvas"]::after,
+  body:has(#ck-vid:checked) .tree label[for="ck-vid"]::after,
+  body:has(#ck-3d:checked) .tree label[for="ck-3d"]::after,
+  body:has(#ck-audio:checked) .tree label[for="ck-audio"]::after,
   body:has(#ck-doc:checked) .tree label[for="ck-doc"]::after,
   body:has(#ck-code:checked) .tree label[for="ck-code"]::after,
-  body:has(#lb-justmade:checked) .tree label[for="lb-justmade"]::after,
-  body:has(#lb-all:checked) .tree label[for="lb-all"]::after,
-  body:has(#lb-recent:checked) .tree label[for="lb-recent"]::after,
-  body:has(#lb-fav:checked) .tree label[for="lb-fav"]::after,
-  body:has(#lb-pocket:checked) .tree label[for="lb-pocket"]::after,
-  body:has(#lb-dl:checked) .tree label[for="lb-dl"]::after,
-  body:has(#lb-web:checked) .tree label[for="lb-web"]::after,
-  body:has(#lb-copies:checked) .tree label[for="lb-copies"]::after,
-  body:has(#lb-bin:checked) .tree label[for="lb-bin"]::after,
-  body:has(#lb-knowledge:checked) .tree label[for="lb-knowledge"]::after,
-  body:has(#cl-mult:checked) .tree label[for="cl-mult"]::after,
   body:has(#cl-social:checked) .tree label[for="cl-social"]::after,
   body:has(#cl-plan:checked) .tree label[for="cl-plan"]::after,
+  body:has(#cl-mult:checked) .tree label[for="cl-mult"]::after,
   body:has(#cl-titles:checked) .tree label[for="cl-titles"]::after,
   body:has(#cl-stickers:checked) .tree label[for="cl-stickers"]::after,
   body:has(#cl-print:checked) .tree label[for="cl-print"]::after,
@@ -703,12 +724,19 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
   body:has(#dd-research:checked) .tree label[for="dd-research"]::after,
   body:has(#dd-summarise:checked) .tree label[for="dd-summarise"]::after,
   body:has(#dd-translate:checked) .tree label[for="dd-translate"]::after,
+  body:has(#lb-justmade:checked) .tree label[for="lb-justmade"]::after,
+  body:has(#lb-all:checked) .tree label[for="lb-all"]::after,
+  body:has(#lb-recent:checked) .tree label[for="lb-recent"]::after,
+  body:has(#lb-fav:checked) .tree label[for="lb-fav"]::after,
+  body:has(#lb-pocket:checked) .tree label[for="lb-pocket"]::after,
+  body:has(#lb-dl:checked) .tree label[for="lb-dl"]::after,
+  body:has(#lb-web:checked) .tree label[for="lb-web"]::after,
+  body:has(#lb-copies:checked) .tree label[for="lb-copies"]::after,
+  body:has(#lb-bin:checked) .tree label[for="lb-bin"]::after,
+  body:has(#lb-knowledge:checked) .tree label[for="lb-knowledge"]::after,
   body:has(#pr-mine:checked) .tree label[for="pr-mine"]::after,
   body:has(#pr-start:checked) .tree label[for="pr-start"]::after,
   body:has(#pr-guides:checked) .tree label[for="pr-guides"]::after,
-  body:has(#as-new:checked) .tree label[for="as-new"]::after,
-  body:has(#as-mine:checked) .tree label[for="as-mine"]::after,
-  body:has(#as-tpl:checked) .tree label[for="as-tpl"]::after,
   body:has(#au-mine:checked) .tree label[for="au-mine"]::after,
   body:has(#au-inbox:checked) .tree label[for="au-inbox"]::after,
   body:has(#au-hist:checked) .tree label[for="au-hist"]::after,
@@ -719,26 +747,19 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
   body:has(#pc-bench:focus-visible) .tree label[for="pc-bench"],
   body:has(#pc-ext:focus-visible) .tree label[for="pc-ext"],
   body:has(#pc-arena:focus-visible) .tree label[for="pc-arena"],
+  body:has(#as-new:focus-visible) .tree label[for="as-new"],
+  body:has(#as-mine:focus-visible) .tree label[for="as-mine"],
+  body:has(#as-tpl:focus-visible) .tree label[for="as-tpl"],
   body:has(#ck-img:focus-visible) .tree label[for="ck-img"],
-  body:has(#ck-vid:focus-visible) .tree label[for="ck-vid"],
-  body:has(#ck-audio:focus-visible) .tree label[for="ck-audio"],
-  body:has(#ck-3d:focus-visible) .tree label[for="ck-3d"],
   body:has(#ck-canvas:focus-visible) .tree label[for="ck-canvas"],
+  body:has(#ck-vid:focus-visible) .tree label[for="ck-vid"],
+  body:has(#ck-3d:focus-visible) .tree label[for="ck-3d"],
+  body:has(#ck-audio:focus-visible) .tree label[for="ck-audio"],
   body:has(#ck-doc:focus-visible) .tree label[for="ck-doc"],
   body:has(#ck-code:focus-visible) .tree label[for="ck-code"],
-  body:has(#lb-justmade:focus-visible) .tree label[for="lb-justmade"],
-  body:has(#lb-all:focus-visible) .tree label[for="lb-all"],
-  body:has(#lb-recent:focus-visible) .tree label[for="lb-recent"],
-  body:has(#lb-fav:focus-visible) .tree label[for="lb-fav"],
-  body:has(#lb-pocket:focus-visible) .tree label[for="lb-pocket"],
-  body:has(#lb-dl:focus-visible) .tree label[for="lb-dl"],
-  body:has(#lb-web:focus-visible) .tree label[for="lb-web"],
-  body:has(#lb-copies:focus-visible) .tree label[for="lb-copies"],
-  body:has(#lb-bin:focus-visible) .tree label[for="lb-bin"],
-  body:has(#lb-knowledge:focus-visible) .tree label[for="lb-knowledge"],
-  body:has(#cl-mult:focus-visible) .tree label[for="cl-mult"],
   body:has(#cl-social:focus-visible) .tree label[for="cl-social"],
   body:has(#cl-plan:focus-visible) .tree label[for="cl-plan"],
+  body:has(#cl-mult:focus-visible) .tree label[for="cl-mult"],
   body:has(#cl-titles:focus-visible) .tree label[for="cl-titles"],
   body:has(#cl-stickers:focus-visible) .tree label[for="cl-stickers"],
   body:has(#cl-print:focus-visible) .tree label[for="cl-print"],
@@ -750,12 +771,19 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
   body:has(#dd-research:focus-visible) .tree label[for="dd-research"],
   body:has(#dd-summarise:focus-visible) .tree label[for="dd-summarise"],
   body:has(#dd-translate:focus-visible) .tree label[for="dd-translate"],
+  body:has(#lb-justmade:focus-visible) .tree label[for="lb-justmade"],
+  body:has(#lb-all:focus-visible) .tree label[for="lb-all"],
+  body:has(#lb-recent:focus-visible) .tree label[for="lb-recent"],
+  body:has(#lb-fav:focus-visible) .tree label[for="lb-fav"],
+  body:has(#lb-pocket:focus-visible) .tree label[for="lb-pocket"],
+  body:has(#lb-dl:focus-visible) .tree label[for="lb-dl"],
+  body:has(#lb-web:focus-visible) .tree label[for="lb-web"],
+  body:has(#lb-copies:focus-visible) .tree label[for="lb-copies"],
+  body:has(#lb-bin:focus-visible) .tree label[for="lb-bin"],
+  body:has(#lb-knowledge:focus-visible) .tree label[for="lb-knowledge"],
   body:has(#pr-mine:focus-visible) .tree label[for="pr-mine"],
   body:has(#pr-start:focus-visible) .tree label[for="pr-start"],
   body:has(#pr-guides:focus-visible) .tree label[for="pr-guides"],
-  body:has(#as-new:focus-visible) .tree label[for="as-new"],
-  body:has(#as-mine:focus-visible) .tree label[for="as-mine"],
-  body:has(#as-tpl:focus-visible) .tree label[for="as-tpl"],
   body:has(#au-mine:focus-visible) .tree label[for="au-mine"],
   body:has(#au-inbox:focus-visible) .tree label[for="au-inbox"],
   body:has(#au-hist:focus-visible) .tree label[for="au-hist"],
@@ -770,28 +798,27 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
   body:has(#pc-hist:checked) .crumb.c-pc-hist,
   body:has(#pc-board:checked) .crumb.c-pc-board,
   body:has(#pc-keys:checked) .crumb.c-pc-keys,
+  body:has(#as-new:checked) .crumb.c-as-new,
+  body:has(#as-mine:checked) .crumb.c-as-mine,
+  body:has(#as-tpl:checked) .crumb.c-as-tpl,
   body:has(#ck-img:checked) .crumb.c-ck-img,
-  body:has(#ck-vid:checked) .crumb.c-ck-vid,
-  body:has(#ck-audio:checked) .crumb.c-ck-audio,
-  body:has(#ck-3d:checked) .crumb.c-ck-3d,
   body:has(#ck-canvas:checked) .crumb.c-ck-canvas,
-  body:has(#ck-doc:checked) .crumb.c-ck-doc,
-  body:has(#ck-code:checked) .crumb.c-ck-code,
   body:has(#ck-files:checked) .crumb.c-ck-files,
   body:has(#ck-keys:checked) .crumb.c-ck-keys,
-  body:has(#lb-justmade:checked) .crumb.c-lb-justmade,
-  body:has(#lb-all:checked) .crumb.c-lb-all,
-  body:has(#lb-recent:checked) .crumb.c-lb-recent,
-  body:has(#lb-fav:checked) .crumb.c-lb-fav,
-  body:has(#lb-pocket:checked) .crumb.c-lb-pocket,
-  body:has(#lb-dl:checked) .crumb.c-lb-dl,
-  body:has(#lb-web:checked) .crumb.c-lb-web,
-  body:has(#lb-copies:checked) .crumb.c-lb-copies,
-  body:has(#lb-bin:checked) .crumb.c-lb-bin,
-  body:has(#lb-knowledge:checked) .crumb.c-lb-knowledge,
-  body:has(#cl-mult:checked) .crumb.c-cl-mult,
+  body:has(#ck-vid:checked) .crumb.c-ck-vid,
+  body:has(#ck-3d:checked) .crumb.c-ck-3d,
+  body:has(#vd-files:checked) .crumb.c-vd-files,
+  body:has(#vd-keys:checked) .crumb.c-vd-keys,
+  body:has(#ck-audio:checked) .crumb.c-ck-audio,
+  body:has(#sd-files:checked) .crumb.c-sd-files,
+  body:has(#sd-keys:checked) .crumb.c-sd-keys,
+  body:has(#ck-doc:checked) .crumb.c-ck-doc,
+  body:has(#ck-code:checked) .crumb.c-ck-code,
+  body:has(#wr-files:checked) .crumb.c-wr-files,
+  body:has(#wr-keys:checked) .crumb.c-wr-keys,
   body:has(#cl-social:checked) .crumb.c-cl-social,
   body:has(#cl-plan:checked) .crumb.c-cl-plan,
+  body:has(#cl-mult:checked) .crumb.c-cl-mult,
   body:has(#cl-titles:checked) .crumb.c-cl-titles,
   body:has(#cl-stickers:checked) .crumb.c-cl-stickers,
   body:has(#cl-print:checked) .crumb.c-cl-print,
@@ -803,12 +830,19 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
   body:has(#dd-research:checked) .crumb.c-dd-research,
   body:has(#dd-summarise:checked) .crumb.c-dd-summarise,
   body:has(#dd-translate:checked) .crumb.c-dd-translate,
+  body:has(#lb-justmade:checked) .crumb.c-lb-justmade,
+  body:has(#lb-all:checked) .crumb.c-lb-all,
+  body:has(#lb-recent:checked) .crumb.c-lb-recent,
+  body:has(#lb-fav:checked) .crumb.c-lb-fav,
+  body:has(#lb-pocket:checked) .crumb.c-lb-pocket,
+  body:has(#lb-dl:checked) .crumb.c-lb-dl,
+  body:has(#lb-web:checked) .crumb.c-lb-web,
+  body:has(#lb-copies:checked) .crumb.c-lb-copies,
+  body:has(#lb-bin:checked) .crumb.c-lb-bin,
+  body:has(#lb-knowledge:checked) .crumb.c-lb-knowledge,
   body:has(#pr-mine:checked) .crumb.c-pr-mine,
   body:has(#pr-start:checked) .crumb.c-pr-start,
   body:has(#pr-guides:checked) .crumb.c-pr-guides,
-  body:has(#as-new:checked) .crumb.c-as-new,
-  body:has(#as-mine:checked) .crumb.c-as-mine,
-  body:has(#as-tpl:checked) .crumb.c-as-tpl,
   body:has(#au-mine:checked) .crumb.c-au-mine,
   body:has(#au-inbox:checked) .crumb.c-au-inbox,
   body:has(#au-hist:checked) .crumb.c-au-hist,
