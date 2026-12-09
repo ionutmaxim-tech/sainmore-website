@@ -517,6 +517,8 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
 .bar-fig .shot { display: block; height: auto; max-width: 100%; width: auto; }
 .bar-fig .bar-l { width: 450px; }
 .bar-fig .bar-r { width: 150px; }
+.bar-fig .tbar-l { width: 530px; }
+.bar-fig .tbar-r { width: 440px; }
 
 /* ---------- Cards, wells and buttons, as the app draws them (constellationKit.ts) ---------- */
 .mock, .p-more, .download .file { border: 1px solid var(--card-edge); border-radius: 22px; background: linear-gradient(135deg, var(--card-a), var(--card-b)); box-shadow: var(--card-hi), var(--card-shadow); }
