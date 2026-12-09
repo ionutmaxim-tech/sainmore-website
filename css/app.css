@@ -54,7 +54,7 @@ body {
 .side-nav > ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .side-nav li { margin: 0; max-width: none; }
 /* A group’s heading (GroupHeading.tsx at v0.8.51): 18 px high, small upper case in the heading font, half the accent */
-.side-label { display: flex; align-items: center; height: 18px; margin: 6px 0 2px; padding: 0 8px; max-width: none; font: 400 9.5px/1 var(--brand); letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; color: color-mix(in srgb, var(--accent) 50%, var(--ink-2)); }
+.side-label { display: flex; align-items: center; height: 18px; margin: 6px 0 2px; padding: 0 8px; max-width: none; font: var(--head-weight) 9.5px/1 var(--head); letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; color: color-mix(in srgb, var(--accent) 50%, var(--ink-2)); }
 /* On the light sidebar that mix is too faint for small text (4.1:1 measured), so the half that is not accent is the darkest ink */
 @media (prefers-color-scheme: light) { .side-label { color: color-mix(in srgb, var(--accent) 50%, var(--ink)); } }
 .side-nav a {
@@ -133,8 +133,8 @@ main { grid-area: main; position: relative; z-index: 1; min-width: 0; min-height
 }
 .banner .bn-ic { flex: none; width: 44px; height: 44px; margin-block: -5px; }
 .banner .bn-ic:not(.ic-art) { padding: 8px; color: var(--banner-ink); }
-.banner .bw { flex: 1 1 9em; min-width: 0; max-width: max-content; margin: -3px 0; font: 400 14px/20px var(--brand); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); text-wrap: balance; }
-.banner .bw b { font-weight: 400; color: color-mix(in srgb, var(--banner-ink) 82%, var(--ink)); text-shadow: 0 0 16px color-mix(in srgb, var(--banner-ink) 55%, transparent); }
+.banner .bw { flex: 1 1 9em; min-width: 0; max-width: max-content; margin: -3px 0; font: var(--head-weight) 14px/20px var(--head); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); text-wrap: balance; }
+.banner .bw b { font-weight: inherit; color: color-mix(in srgb, var(--banner-ink) 82%, var(--ink)); text-shadow: 0 0 16px color-mix(in srgb, var(--banner-ink) 55%, transparent); }
 @media (prefers-color-scheme: light) { .banner .bw b { text-shadow: none; } }
 .banner .beta { margin-left: 0.5rem; font-family: var(--font); letter-spacing: 0; text-transform: none; }
 .bn-ctl { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 10px; margin-left: auto; }
@@ -377,7 +377,7 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
 .sm:has(#sl-d:checked) .s-short { display: none; }
 
 /* Home */
-.map-group { margin: 1.5rem 0 0; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-3); }
+.map-group { margin: 1.5rem 0 0; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
 .map-group + .tries { margin-top: 0.5rem; }
 .map-group.vh { margin: 0; }
 .map-group.vh + .tries { margin-top: 0.9rem; }
@@ -390,6 +390,7 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
 }
 .tries a:hover { border-color: var(--accent-line); }
 .tries .ic { color: var(--accent); }
+.tries strong { font-family: var(--head); font-weight: var(--head-weight); letter-spacing: 0.01em; }
 .tries span { grid-column: 2 / -1; color: var(--ink-2); font-size: 0.9rem; }
 .tries a { grid-template-columns: auto 1fr auto; }
 .tries kbd { justify-self: end; font: 600 10px/1 var(--font-mono, Consolas, monospace); color: var(--ink-3); padding: 3px 5px; border: 1px solid var(--rule-strong); border-radius: 4px; background: var(--surface-2); }

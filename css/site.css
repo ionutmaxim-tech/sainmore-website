@@ -1,5 +1,5 @@
 /* sainmore website: one stylesheet, no external requests.
-   Fonts: the app's own: Segoe UI Variable from Windows for text (nothing downloaded), Audiowide (SIL OFL, self-hosted) for the name and the sidebar. */
+   Fonts: the app's own: Segoe UI Variable from Windows for text (nothing downloaded), Audiowide for the name and Genos for headings (both SIL OFL, self-hosted). */
 
 @font-face {
   font-family: "Audiowide";
@@ -7,6 +7,18 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
+}
+/* The app’s heading font since 0.8.51 (styles.css at the tag, “Genos Look”): Genos is drawn small for its size, so the face is enlarged once, here,
+   as the app does (size-adjust 150%: capitals as tall as Audiowide’s were), and every heading rule takes weight 600. The Latin file only:
+   the site’s headings are English. */
+@font-face {
+  font-family: "Genos Look";
+  src: url("../fonts/genos-latin-wght-normal.woff2") format("woff2-variations"), url("../fonts/genos-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 150%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* ---------- Tokens (light first; dark below) ---------- */
@@ -55,7 +67,9 @@
   --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;  /* the app's --font-sans */
   --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
   --font-mono: "Cascadia Code", "Cascadia Mono", Consolas, ui-monospace, monospace;
-  --brand: "Audiowide", var(--font);
+  --brand: "Audiowide", var(--font);   /* the name only */
+  --head: "Genos Look", var(--font-display);   /* headings, banners, group headings */
+  --head-weight: 600;
 
   --measure: 68ch;
   --page: 72rem;
@@ -126,9 +140,9 @@ a:hover { text-decoration-thickness: 2px; }
   outline-offset: 3px;
   border-radius: 4px;
 }
-h1, h2, h3 { line-height: 1.2; margin: 0 0 0.6em; font-weight: 700; }
-h1 { font-size: clamp(2.1rem, 5.2vw, 3.6rem); letter-spacing: -0.015em; }
-h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.01em; }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 0.6em; font-family: var(--head); font-weight: var(--head-weight); letter-spacing: 0.01em; }
+h1 { font-size: clamp(2.1rem, 5.2vw, 3.6rem); }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
 h3 { font-size: 1.15rem; }
 p { margin: 0 0 1em; max-width: var(--measure); }
 ul { padding-left: 1.2em; }
