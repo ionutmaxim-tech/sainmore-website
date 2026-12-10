@@ -54,9 +54,9 @@ body {
 .side-nav > ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .side-nav li { margin: 0; max-width: none; }
 /* A group’s heading (GroupHeading.tsx at v0.8.51): 18 px high, small upper case in the heading font, half the accent */
-.side-label { display: flex; align-items: center; height: 18px; margin: 6px 0 2px; padding: 0 8px; max-width: none; font: var(--head-weight) 9.5px/1 var(--head); letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; color: color-mix(in srgb, var(--accent) 50%, var(--ink-2)); }
+.side-label { display: flex; align-items: center; height: 18px; margin: 6px 0 2px; padding: 0 8px; max-width: none; font: var(--head-weight) 9.5px/1 var(--head); letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; color: color-mix(in srgb, var(--accent) 50%, color-mix(in srgb, var(--ink-2) 50%, var(--ink))); }
 /* On the light sidebar that mix is too faint for small text (4.1:1 measured), so the half that is not accent is the darkest ink */
-@media (prefers-color-scheme: light) { .side-label { color: color-mix(in srgb, var(--accent) 50%, var(--ink)); } }
+/* The group headings take the app's HEADING_INK (GroupHeading.tsx at v0.8.52): half accent, half between the muted and the main text, in dark and light */
 .side-nav a {
   position: relative; display: flex; align-items: center; gap: 10px; min-height: 32px; padding: 3px 8px;
   border: 1px solid var(--rule); border-radius: 12px; background: var(--side-card);
@@ -67,8 +67,8 @@ body {
 /* The app's glossy place pictures (sprite p-*): drawn with their own colours, so none of .ic's line settings apply. */
 .ic.ic-art { width: 24px; height: 24px; fill: #000; stroke: none; stroke-width: 1; }
 /* Since 0.8.50 every colour in the pictures is a role taken from the look (placeDrawings.ts): the accent, the gold and the ok green. These are the Standard look's. */
-.sprite-art, .ic.ic-art { --color-accent: #4c5bd4; --color-gold: #a86a06; --color-ok: #18864f; }
-@media (prefers-color-scheme: dark) { .sprite-art, .ic.ic-art { --color-accent: #a78bfa; --color-gold: #e6b450; --color-ok: #4cc38a; } }
+.sprite-art, .ic.ic-art { --color-accent: #4c5bd4; --color-gold: #a86a06; --color-ok: #18864f; --color-fg-muted: #4b5563; --color-raised: #eef0f3; }  /* the last two: Your AI's lens (styles.css at v0.8.52) */
+@media (prefers-color-scheme: dark) { .sprite-art, .ic.ic-art { --color-accent: #a78bfa; --color-gold: #e6b450; --color-ok: #4cc38a; --color-fg-muted: #9aa3ae; --color-raised: #171b21; } }
 .side-nav a > .ic.ic-art { width: 24px; height: 24px; margin: 0; }
 .side-nav .sn { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 /* The number of parts and the arrow at the right of a card */
@@ -112,40 +112,23 @@ main { grid-area: main; position: relative; z-index: 1; min-width: 0; min-height
 .page { max-width: 60rem; margin: 0 auto; }
 .view { max-width: 60rem; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem) 0; scroll-margin-top: 1rem; }
 .view + .view { border-top: 1px solid var(--rule); }
-/* A screen's banner (banner.css at v0.8.51, Standard's calm banner): the place's picture straight on it, a short phrase, its edge lit in the page's accent at the left end only, with no wash and no glow; the description under it */
+/* A screen's heading (banner.css and ScreenBanner.tsx at v0.8.52, the user's "just the text and a line under it"): no box, no ground, no picture. The phrase in the heading font, its second part in the accent; the screen's name small and muted beside it; the screen's buttons on the right; under it all a hairline in the line colour with a short accent mark at its left end, fading to the right. The description stays under it */
 .view-head { position: relative; margin-bottom: 1.25rem; }
-.banner {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-height: 48px; padding: 6px 12px 6px 11px; border: 1px solid transparent; border-radius: 14px;
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 92%, #fff) 0%, var(--surface-2) 45%, var(--surface) 100%) padding-box,
-    linear-gradient(96deg, var(--banner-ink) 0%, var(--rule-strong) 24%, var(--rule-strong) 100%) border-box;
-  box-shadow: 0 14px 26px -18px rgb(0 0 0 / 0.85), 0 3px 8px -4px rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.12), inset 0 -2px 0 rgb(0 0 0 / 0.25);
-}
-@media (prefers-color-scheme: light) {
-  .banner {
-    background:
-      linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%) padding-box,
-      linear-gradient(96deg, var(--banner-ink) 0%, var(--rule-strong) 24%, var(--rule-strong) 100%) border-box;
-    box-shadow: 0 14px 26px -18px rgb(30 40 80 / 0.5), 0 2px 6px -3px rgb(30 40 80 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.9);
-  }
-}
-/* Compare, Home and Sound Studio are drawn on the app's graphite surfaces in the dark (soundLook.css at v0.8.51); Compare's and Sound Studio's banner pictures are the sprite's signal-coloured copies (p-compare-sig, p-sound-sig) */
-#compare .banner, #app-home .banner, #sound .banner { --surface: var(--drawn-surface); --surface-2: var(--drawn-raised); --rule-strong: var(--drawn-line); --ink: var(--drawn-ink); }
-.banner .bn-ic { flex: none; width: 44px; height: 44px; margin-block: -5px; }
-.banner .bn-ic:not(.ic-art) { padding: 8px; color: var(--banner-words); }
-.banner .bw { flex: 1 1 9em; min-width: 0; max-width: max-content; margin: -3px 0; font: var(--head-weight) 14px/20px var(--head); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); text-wrap: balance; }
+.banner { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 44px; padding: 4px 0 8px; background: linear-gradient(var(--rule), var(--rule)) left bottom / 100% 1px no-repeat; }
+.banner::after { content: ""; position: absolute; left: 0; bottom: 0; width: min(100%, 24rem); height: 1px; background: linear-gradient(to right, var(--banner-ink) 45%, transparent); pointer-events: none; }
+.banner .bw { order: 0; flex: 0 1 auto; min-width: 0; max-width: max-content; margin: 0; align-self: baseline; font: var(--head-weight) 17px/22px var(--head); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); text-wrap: balance; }
 .banner .bw b { font-weight: inherit; color: color-mix(in srgb, var(--banner-words) 82%, var(--ink)); }
 .banner .beta { margin-left: 0.5rem; font-family: var(--font); letter-spacing: 0; text-transform: none; }
-.bn-ctl { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 10px; margin-left: auto; }
-.view-head > .vh-line { display: block; margin: 10px 4px 0; }
-/* Phones: the sidebar is a strip that may have scrolled past the open place, so the banner names it (and the part) above the phrase */
-@media (max-width: 860px) {
-  .banner h2.vh { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; clip-path: none; white-space: normal; flex-basis: 100%; order: -1; font: 600 11px/1.4 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
-}
+.banner h2.vh { order: 1; position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; clip-path: none; white-space: nowrap; align-self: baseline; font: 400 12.5px/16px var(--font); letter-spacing: 0; text-transform: none; color: var(--ink-2); }
+.bn-ctl { order: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 10px; margin-left: auto; }
+.view-head > .vh-line { display: block; margin: 10px 0 0; }
+/* A narrow screen: the phrase a little smaller, as the app makes it on a narrow pane */
+@media (max-width: 480px) { .banner .bw { font-size: 14px; line-height: 20px; } }
 .bw-parts .w:not(:first-child) { display: none; }
 @supports selector(:has(*)) {
-  .cr:has(#ck-canvas:checked, #ck-keys:checked, #ck-3d:checked, #vd-keys:checked, #sd-keys:checked, #ck-code:checked, #wr-keys:checked) .bw-parts .w:first-child { display: none; }
+  .cr:has(#ck-canvas:checked, #ck-animate:checked, #ck-keys:checked, #ck-3d:checked, #vd-keys:checked, #sd-keys:checked, #ck-code:checked, #wr-keys:checked) .bw-parts .w:first-child { display: none; }
   .cr:has(#ck-canvas:checked) .bw-parts .w-ck-canvas,
+  .cr:has(#ck-animate:checked) .bw-parts .w-ck-animate,
   .cr:has(#ck-keys:checked) .bw-parts .w-ck-keys,
   .cr:has(#ck-3d:checked) .bw-parts .w-ck-3d,
   .cr:has(#vd-keys:checked) .bw-parts .w-vd-keys,
@@ -240,7 +223,7 @@ main { grid-area: main; position: relative; z-index: 1; min-width: 0; min-height
 .lab:has(#pc-flow:checked) .p-flow, .lab:has(#pc-bench:checked) .p-bench, .lab:has(#pc-ext:checked) .p-ext, .lab:has(#pc-arena:checked) .p-arena, .lab:has(#pc-hist:checked) .p-hist,
 .lab:has(#pc-board:checked) .p-board, .lab:has(#pc-keys:checked) .p-keys { display: block; }
 .cr:not(:has(#ck-img:checked, #ck-vid:checked)) .p-demo { display: none; }
-.cr:has(#ck-canvas:checked) .p-canvas, .cr:has(#ck-3d:checked) .p-3d, .cr:has(#ck-doc:checked) .p-doc, .cr:has(#ck-code:checked) .p-code,
+.cr:has(#ck-canvas:checked) .p-canvas, .cr:has(#ck-animate:checked) .p-animate, .cr:has(#ck-3d:checked) .p-3d, .cr:has(#ck-doc:checked) .p-doc, .cr:has(#ck-code:checked) .p-code,
 .cr:has(#ck-audio:checked) .p-audio, .cr:has(#ck-files:checked, #vd-files:checked, #sd-files:checked, #wr-files:checked) .p-files, .cr:has(#ck-keys:checked, #vd-keys:checked, #sd-keys:checked, #wr-keys:checked) .p-keys { display: block; }
 
 /* ---------- Mock app window ---------- */
@@ -466,6 +449,7 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
 #compare:has(#pc-board:checked) .ab-pc-board,
 #compare:has(#pc-keys:checked) .ab-pc-keys,
 .cr:has(#ck-canvas:checked) .ab-ck-canvas,
+.cr:has(#ck-animate:checked) .ab-ck-animate,
 .cr:has(#ck-3d:checked) .ab-ck-3d,
 .cr:has(#ck-img:checked) .ab-ck-img,
 .cr:has(#ck-doc:checked) .ab-ck-doc,
@@ -611,6 +595,7 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
   body:has(#as-tpl:checked) .tree label[for="as-tpl"],
   body:has(#ck-img:checked) .tree label[for="ck-img"],
   body:has(#ck-canvas:checked) .tree label[for="ck-canvas"],
+  body:has(#ck-animate:checked) .tree label[for="ck-animate"],
   body:has(#ck-vid:checked) .tree label[for="ck-vid"],
   body:has(#ck-3d:checked) .tree label[for="ck-3d"],
   body:has(#ck-audio:checked) .tree label[for="ck-audio"],
@@ -658,6 +643,7 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
   body:has(#as-tpl:checked) .tree label[for="as-tpl"]::before,
   body:has(#ck-img:checked) .tree label[for="ck-img"]::before,
   body:has(#ck-canvas:checked) .tree label[for="ck-canvas"]::before,
+  body:has(#ck-animate:checked) .tree label[for="ck-animate"]::before,
   body:has(#ck-vid:checked) .tree label[for="ck-vid"]::before,
   body:has(#ck-3d:checked) .tree label[for="ck-3d"]::before,
   body:has(#ck-audio:checked) .tree label[for="ck-audio"]::before,
@@ -705,6 +691,7 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
   body:has(#as-tpl:checked) .tree label[for="as-tpl"]::after,
   body:has(#ck-img:checked) .tree label[for="ck-img"]::after,
   body:has(#ck-canvas:checked) .tree label[for="ck-canvas"]::after,
+  body:has(#ck-animate:checked) .tree label[for="ck-animate"]::after,
   body:has(#ck-vid:checked) .tree label[for="ck-vid"]::after,
   body:has(#ck-3d:checked) .tree label[for="ck-3d"]::after,
   body:has(#ck-audio:checked) .tree label[for="ck-audio"]::after,
@@ -752,6 +739,7 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
   body:has(#as-tpl:focus-visible) .tree label[for="as-tpl"],
   body:has(#ck-img:focus-visible) .tree label[for="ck-img"],
   body:has(#ck-canvas:focus-visible) .tree label[for="ck-canvas"],
+  body:has(#ck-animate:focus-visible) .tree label[for="ck-animate"],
   body:has(#ck-vid:focus-visible) .tree label[for="ck-vid"],
   body:has(#ck-3d:focus-visible) .tree label[for="ck-3d"],
   body:has(#ck-audio:focus-visible) .tree label[for="ck-audio"],
@@ -803,6 +791,7 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
   body:has(#as-tpl:checked) .crumb.c-as-tpl,
   body:has(#ck-img:checked) .crumb.c-ck-img,
   body:has(#ck-canvas:checked) .crumb.c-ck-canvas,
+  body:has(#ck-animate:checked) .crumb.c-ck-animate,
   body:has(#ck-files:checked) .crumb.c-ck-files,
   body:has(#ck-keys:checked) .crumb.c-ck-keys,
   body:has(#ck-vid:checked) .crumb.c-ck-vid,
