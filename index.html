@@ -24,6 +24,7 @@
 <body>
 <!--
   FACTS USED ON THIS PAGE (check against the latest RELEASE-*.md before each release):
+  - CONTACT (2026-12-23): hello@sainmore.com, a mailto: link only (no form). Mail is on Zoho Mail: MX mx.zoho.uk, mx2.zoho.uk, mx3.zoho.uk; SPF include:zohomailcloud.co.uk; DKIM selector zmail (DNS checked by me at 1.1.1.1 on 2026-12-23). The user's "Yes" was relayed by the app chat (app-to-website 2026-12-23 20:20); the user asked for an address on 2026-10-31.
   - LOOK (2026-11-25, the user: “update with the new default look of the app”): the shell copies the app’s default look at tag v0.8.45 (components/sidebar/sidebarPalette.ts: violet in dark, worked out from Standard light’s colours in light; SidebarTree.tsx, constellationKit.ts, litStyle.ts, PartsList.tsx, Sidebar.tsx, placeParts.ts, Icon.tsx “map”). Places are cards, the open one white with its parts in a tree under it; build.js mirrors each screen’s parts list into the sidebar. Left out: the line’s wave animation, counts for places without parts here, the Menu and API Usage cards (the site’s Download, Questions and Privacy stand there), the bottom strip’s monitor.
   - PICTURES (2026-11-25 evening, the app chat’s look-0845b, tag v0.8.45, fresh data folder, no key, nothing downloaded, all five looked at by me): the Standard, Manuscript, Neon and Dune theme pictures (first run, “Picked for you: qwen2.5:7b and qwen3.5:0.8b”) and Compare’s “ready on this PC” place, which at the tag is hidden while its model is in a box (LocalThird.tsx), so qwen3.5:0.8b was taken out of box 2 for it. They replace 0.8.44 pictures that showed llama3.2:1b. The four theme pictures were then redone the same evening (look-0845c, same tag and state) with the app’s own Logo animation set to Still, because the first set caught the logo mid-turn.
   - The version number is written in three places: next to both Download buttons (hero, and #download with the date) and in the file name in #download. Update all three on every release. The SmartScreen steps keep "…" on purpose.
@@ -1967,13 +1968,14 @@
     <summary>How do I report a problem or suggest something?</summary>
     <div>
       <p>Use <strong>Feedback</strong> in the app’s <strong>Menu</strong>, at the bottom of the sidebar. You decide what to include, and nothing is sent until you choose to send it.</p>
+      <p>Or email <a href="mailto:hello@sainmore.com">hello@sainmore.com</a>.</p>
     </div>
   </details>
 </section>
 
 <footer class="site-footer">
   <p>sainmore isn’t affiliated with, endorsed by or sponsored by OpenAI, Anthropic, Google, Microsoft, Mistral AI, DeepSeek, xAI, Groq, Moonshot AI, Perplexity or Stability AI. ChatGPT, Claude, Gemini, Copilot, Vibe, Mistral, DeepSeek, Grok, Perplexity and other names are trademarks of their respective owners and are used here only to describe which services the app works with.</p>
-  <p>This site uses no cookies, no analytics and no third-party content. © 2026 sainmore. <a href="privacy.html">Privacy</a></p>
+  <p>This site uses no cookies, no analytics and no third-party content. © 2026 sainmore. <a href="privacy.html">Privacy</a> · <a href="mailto:hello@sainmore.com">hello@sainmore.com</a></p>
 </footer>
 
 </main>
