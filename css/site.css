@@ -48,22 +48,31 @@
   --focus: #4c5bd4;         /* the app's focus ring is the accent */
   --ok: #18864f;            /* app ok */
 
-  /* The app's default look (sidebarPalette.ts at v0.8.45). Light: worked out from Standard light's colours, as the app does. */
+  /* The app's look since 0.8.55 (sidebar/lookSets.ts, clearControls.css and pageDepth.css at the tag). Light: worked out from Standard light's colours, as the app does (themeSet(false)). */
   --win: #e4e6e8;           /* the window behind everything: canvas 93 %, text 7 % */
-  --glow-a: rgb(76 91 212 / 0.14); --glow-b: rgb(63 79 208 / 0.06); --glow-c: rgb(11 120 145 / 0.09);
-  --page-cyan: rgb(11 120 145 / 0.06); --dots: rgb(76 91 212 / 0.08); --main-bg: rgb(244 245 247 / 0.34); --main-rim: rgb(76 91 212 / 0.16);
-  --side-card: #f4f5f7;     /* a card in the sidebar */
-  --lit-from: #3f4fd0; --lit-to: #305abe; --on-lit: #ffffff;   /* the lit part and the main buttons */
-  --dot: rgb(76 91 212 / 0.6); --tline: rgb(76 91 212 / 0.5); --light: #4c5bd4;
-  --frame: rgb(76 91 212 / 0.38); --frame-glow: rgb(76 91 212 / 0.16); --card-glow: rgb(76 91 212 / 0.45); --hover: rgb(76 91 212 / 0.75);
-  --cyan-soft: #394494;     /* the small heading on a screen's header card */
-  --banner-ink: #4c5bd4; --banner-words: #3a4597;   /* a screen's banner (Standard's calm banner, v0.8.51): the page's accent on its edge, and the shade the app works out for it as words */
-  --drawn-surface: #ffffff; --drawn-raised: #eef0f3; --drawn-line: #cbd0d8; --drawn-ink: #16181d;   /* Compare, Home and Sound Studio: the page's own surfaces in light */
-  --signal: #1c7686;        /* those screens' signal colour (the app's cyan #22d3ee, made readable on light), for their banner pictures */
-  --arrow-frame: #7c6cf6; --arrow-off: #6b7280;
-  --card-a: #ffffff; --card-b: #efefef; --card-edge: rgb(22 24 29 / 0.14);
-  --card-hi: inset 0 1px 0 rgb(255 255 255 / 0.7); --card-shadow: 0 22px 30px -24px rgb(0 0 0 / 0.2);
-  --lit-shadow: 0 5px 8px -5px rgb(0 0 0 / 0.3);
+  --frame-light: linear-gradient(to bottom right, #fcfcfd, #eff0f6 30%, #e7e9f4 62%, #dedfe1);   /* the bars: one piece of light from the logo's corner */
+  --hollow: linear-gradient(#f4f5f7, #f4f5f7);   /* the page, set into the bars */
+  --hollow-in: inset 0 0 3px 0 rgb(0 0 0 / 0.16), inset 0 10px 14px -8px rgb(0 0 0 / 0.26), inset 11px 0 14px -9px rgb(0 0 0 / 0.24), inset 0 -8px 12px -8px rgb(0 0 0 / 0.18);
+  --dots-pic: url(../img/dots-light.webp); --dots-blend: multiply;
+  --side-card: #ffffff;     /* a button or a tab that is not chosen */
+  --part-fill: linear-gradient(180deg, #ffffff, #f4f4f5);
+  --part-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgb(22 24 29 / 0.14), 0 3px 7px rgb(0 0 0 / 0.12);
+  --lit-from: #ffffff; --lit-to: #eceff3; --on-lit: #4250c6;   /* the chosen tab and the main button: a raised box with a thin edge and words in the accent */
+  --lit-shadow: inset 0 0 0 1px #4c5bd4, inset 0 2px 0 rgb(255 255 255 / 0.1), 0 1px 2px rgb(0 0 0 / 0.16), 0 3px 7px rgb(0 0 0 / 0.14);
+  --light: #4c5bd4;         /* the line of light: under the open place in the top bar, beside the open list, under a screen's heading */
+  --light-core: #4c5bd4;
+  --hover: rgb(76 91 212 / 0.75);
+  --word-shadow: 0 1px 0 rgb(255 255 255 / 0.7), 0 1px 2px rgb(0 0 0 / 0.14);
+  --glyph-shadow: drop-shadow(0 1px 1px rgb(0 0 0 / 0.22));
+  --head-shadow: 0 1px 0 rgb(255 255 255 / 0.8);
+  --line-1: rgb(22 24 29 / 0.26); --line-2: rgb(0 0 0 / 0.08);   /* the line under a group's name */
+  --banner-words: #3a4597;   /* a heading's second half, the shade the app works out for words */
+  --side-head: #4c5bd4;      /* the accent in the sidebar's group headings and place pictures */
+  --signal: #1c7686;
+  --arrow-frame: #4c5bd4; --arrow-off: #6b7280;
+  --card-a: #ffffff; --card-b: #f0f0f0; --card-edge: rgb(22 24 29 / 0.14);
+  --card-fill: linear-gradient(180deg, #ffffff, #ffffff 46%, #f0f0f0);
+  --card-hi: inset 0 1px 0 #fff; --card-shadow: 0 1px 3px rgb(0 0 0 / 0.14), 0 6px 14px rgb(0 0 0 / 0.12), 0 10px 26px rgb(0 0 0 / 0.14);
   --well: #e7e8ea; --well-edge: rgb(22 24 29 / 0.2);
 
   --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;  /* the app's --font-sans */
@@ -81,46 +90,55 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    /* Standard dark: the app's violet-navy, its own values (sidebarPalette.ts at v0.8.45). */
-    --canvas: #05060a;
-    --surface: #0a0c12;
-    --surface-2: #11141b;
-    --overlay: #171b24;
+    /* Standard dark since 0.8.55: a calm grey, one cyan for whatever is on, gold for money (sidebar/lookSets.ts greySet(), greyLook.css, depthLook.css at the tag). */
+    --canvas: #141414;
+    --surface: #1b1b1b;
+    --surface-2: #222222;
+    --overlay: #2a2a2a;
     --ink: #f4f4f5;
     --ink-2: #d4d4d8;
     --ink-3: #a1a1aa;
-    --rule: #1c2029;
-    --rule-strong: #2a303c;
+    --rule: #303030;
+    --rule-strong: #3e3e3e;
 
-    --accent: #a78bfa;
-    --accent-line: #8b5cf6;
-    --peri: #8b5cf6;
-    --peri-soft: #171b24;
+    --accent: #38bdf8;
+    --accent-line: #38bdf8;
+    --peri: #a78bfa;
+    --peri-soft: #2a2a2a;
     --ai: #38bdf8;
     --amber: #e6b450;
     --amber-soft: #2a2213;
 
-    --btn-bg: #7c3aed;
-    --btn-ink: #ffffff;
-    --focus: #a78bfa;
-    --ok: #4cc38a;
+    --btn-bg: #2e2e2e;
+    --btn-ink: #38bdf8;
+    --focus: #38bdf8;
+    --ok: #38bdf8;
 
-    --win: #030408;
-    --glow-a: rgb(139 92 246 / 0.17); --glow-b: rgb(124 58 237 / 0.07); --glow-c: rgb(56 189 248 / 0.12);
-    --page-cyan: rgb(56 189 248 / 0.06); --dots: rgb(167 139 250 / 0.1); --main-bg: rgb(5 6 10 / 0.34); --main-rim: rgb(139 92 246 / 0.16);
-    --side-card: #05060a;
-    --lit-from: #7c3aed; --lit-to: #0277bd; --on-lit: #ffffff;
-    --dot: rgb(56 189 248 / 0.6); --tline: rgb(56 189 248 / 0.5); --light: #7dd3fc;
-    --frame: rgb(139 92 246 / 0.35); --frame-glow: rgb(139 92 246 / 0.16); --card-glow: rgb(56 189 248 / 0.5); --hover: rgb(56 189 248 / 0.75);
-    --cyan-soft: #7dd3fc;
-    --banner-ink: #a78bfa; --banner-words: #ab90fa;
-    --drawn-surface: #0d1420; --drawn-raised: #121b2b; --drawn-line: #2b3a52; --drawn-ink: #e7eefc;   /* the app's drawn graphite surfaces (soundLook.css) */
-    --signal: #22d3ee;
-    --arrow-frame: #a78bfa; --arrow-off: #52525b;
-    --card-a: #0e1221; --card-b: #070a14; --card-edge: rgb(255 255 255 / 0.07);
-    --card-hi: inset 0 1px 0 rgb(255 255 255 / 0.06); --card-shadow: 0 62px 68px -40px rgb(0 0 0 / 0.7);
-    --lit-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.4);
-    --well: #05060c; --well-edge: rgb(255 255 255 / 0.15);
+    --win: #232323;
+    --frame-light: linear-gradient(to bottom right, #3f3f3f, #2c2c2c 30%, #232323 62%, #1b1b1b);
+    --hollow: linear-gradient(180deg, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.42));
+    --hollow-in: inset 0 8px 12px -6px rgb(0 0 0 / 0.55), inset 0 -9px 13px -8px rgb(0 0 0 / 0.5), inset 11px 0 14px -10px rgb(0 0 0 / 0.5), inset 0 -1px 0 rgb(255 255 255 / 0.05);
+    --dots-pic: url(../img/dots-dark.webp); --dots-blend: screen;
+    --side-card: #2b2b2b;
+    --part-fill: linear-gradient(180deg, #3d3d3d, #282828);
+    --part-shadow: inset 0 1px 0 rgb(255 255 255 / 0.13), 0 0 0 1px rgb(0 0 0 / 0.42), 0 4px 9px rgb(0 0 0 / 0.5);
+    --lit-from: #414141; --lit-to: #2e2e2e; --on-lit: #38bdf8;
+    --lit-shadow: inset 0 0 0 1px #38bdf8, inset 0 2px 0 rgb(255 255 255 / 0.1), 0 1px 2px rgb(0 0 0 / 0.8), 0 4px 9px rgb(0 0 0 / 0.5);
+    --light: #38bdf8;
+    --light-core: #92dbfb;
+    --hover: rgb(56 189 248 / 0.75);
+    --word-shadow: 0 1px 0.6px rgb(0 0 0 / 0.9), 0 2px 3px rgb(0 0 0 / 0.65);
+    --glyph-shadow: drop-shadow(0 1px 0.6px rgb(0 0 0 / 0.9)) drop-shadow(0 2px 3px rgb(0 0 0 / 0.65));
+    --head-shadow: 0 1.3px 0.6px #000, 0 3px 5px rgb(0 0 0 / 0.9);
+    --line-1: rgb(244 244 245 / 0.26); --line-2: rgb(0 0 0 / 0.6);
+    --banner-words: #ab90fa;
+    --side-head: #a78bfa;
+    --signal: #38bdf8;
+    --arrow-frame: #38bdf8; --arrow-off: #52525b;
+    --card-a: #2e2e2e; --card-b: #212121; --card-edge: rgb(255 255 255 / 0.1);
+    --card-fill: linear-gradient(180deg, #2e2e2e, #272727 46%, #212121);
+    --card-hi: inset 0 1px 0 rgb(255 255 255 / 0.2); --card-shadow: 0 0 0 1px rgb(0 0 0 / 0.55), 0 2px 4px rgb(0 0 0 / 0.35), 0 5px 12px rgb(0 0 0 / 0.42), 0 8px 24px rgb(0 0 0 / 0.55);
+    --well: #141414; --well-edge: rgb(255 255 255 / 0.15);
   }
 }
 
@@ -145,6 +163,8 @@ a:hover { text-decoration-thickness: 2px; }
   border-radius: 4px;
 }
 h1, h2, h3 { line-height: 1.2; margin: 0 0 0.6em; font-family: var(--head); font-weight: var(--head-weight); letter-spacing: 0.01em; }
+h1, h2, h3 { text-shadow: var(--head-shadow); }
+.wordmark { text-shadow: none; }
 h1 { font-size: clamp(2.1rem, 5.2vw, 3.6rem); }
 h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
 h3 { font-size: 1.15rem; }
@@ -180,7 +200,7 @@ strong { font-weight: 700; }
   :root {
     --brand-name-from: #ffffff; --brand-name-to: #c3cedd;
     --brand-ai-from: #3b7bff;   --brand-ai-to: #7cc0ff;
-    --brand-every-from: #5fd3ee; --brand-every-to: #9b6cff;
+    --brand-every-from: #5fd3ee; --brand-every-to: #a78bff;
   }
 }
 .wordmark .nm { color: var(--ink); }
@@ -318,7 +338,7 @@ canvas.sainmore-logo[data-sainmore-ready] { background: none; }
 
 /* Real screenshots */
 .split picture, .split .shot { display: block; width: 100%; height: auto; }
-.shot { background: #0b0d10; }
+.shot { background: #0f0f0f; }
 
 .gallery {
   display: grid; grid-template-columns: 2fr 3fr; gap: 2rem 2.5rem;
