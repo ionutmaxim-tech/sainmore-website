@@ -125,15 +125,11 @@ main { grid-area: main; position: relative; z-index: 1; min-width: 0; min-height
 @media (max-width: 480px) { .banner .bw { font-size: 14px; line-height: 20px; } }
 .bw-parts .w:not(:first-child) { display: none; }
 @supports selector(:has(*)) {
-  .cr:has(#ck-canvas:checked, #ck-animate:checked, #ck-keys:checked, #ck-3d:checked, #vd-keys:checked, #sd-keys:checked, #ck-code:checked, #wr-keys:checked) .bw-parts .w:first-child { display: none; }
+  .cr:has(#ck-canvas:checked, #ck-animate:checked, #ck-3d:checked, #ck-code:checked) .bw-parts .w:first-child { display: none; }
   .cr:has(#ck-canvas:checked) .bw-parts .w-ck-canvas,
   .cr:has(#ck-animate:checked) .bw-parts .w-ck-animate,
-  .cr:has(#ck-keys:checked) .bw-parts .w-ck-keys,
   .cr:has(#ck-3d:checked) .bw-parts .w-ck-3d,
-  .cr:has(#vd-keys:checked) .bw-parts .w-vd-keys,
-  .cr:has(#sd-keys:checked) .bw-parts .w-sd-keys,
-  .cr:has(#ck-code:checked) .bw-parts .w-ck-code,
-  .cr:has(#wr-keys:checked) .bw-parts .w-wr-keys { display: inline; }
+  .cr:has(#ck-code:checked) .bw-parts .w-ck-code { display: inline; }
 }
 .crumb { display: none; }
 .crumb::before { content: "·"; margin: 0 0.55em; color: var(--ink-3); }
@@ -216,18 +212,18 @@ main { grid-area: main; position: relative; z-index: 1; min-width: 0; min-height
 .hbtn { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 11px; border: 0; border-radius: 10px; background: var(--part-fill); box-shadow: var(--part-shadow); color: var(--ink-2); font-size: 13px; cursor: pointer; }
 .hbtn .ic { width: 15px; height: 15px; }
 .hbtn:hover { color: var(--ink); filter: brightness(1.12); }
-.view:has(#pc-hist:checked) label[for=pc-hist], .view:has(#pc-board:checked) label[for=pc-board], .view:has(#pc-keys:checked) label[for=pc-keys], .view:has(#ck-files:checked) label[for=ck-files], .view:has(#ck-keys:checked) label[for=ck-keys], .view:has(#vd-files:checked) label[for=vd-files], .view:has(#vd-keys:checked) label[for=vd-keys], .view:has(#sd-files:checked) label[for=sd-files], .view:has(#sd-keys:checked) label[for=sd-keys], .view:has(#wr-files:checked) label[for=wr-files], .view:has(#wr-keys:checked) label[for=wr-keys] { background: linear-gradient(180deg, var(--lit-from), var(--lit-to)); box-shadow: var(--lit-shadow); color: var(--on-lit); }
-.view:has(#pc-hist:focus-visible) label[for=pc-hist], .view:has(#pc-board:focus-visible) label[for=pc-board], .view:has(#pc-keys:focus-visible) label[for=pc-keys], .view:has(#ck-files:focus-visible) label[for=ck-files], .view:has(#ck-keys:focus-visible) label[for=ck-keys], .view:has(#vd-files:focus-visible) label[for=vd-files], .view:has(#vd-keys:focus-visible) label[for=vd-keys], .view:has(#sd-files:focus-visible) label[for=sd-files], .view:has(#sd-keys:focus-visible) label[for=sd-keys], .view:has(#wr-files:focus-visible) label[for=wr-files], .view:has(#wr-keys:focus-visible) label[for=wr-keys] { outline: 2px solid var(--focus); outline-offset: 1px; }
+.view:has(#pc-hist:checked) label[for=pc-hist], .view:has(#pc-board:checked) label[for=pc-board], .view:has(#ck-files:checked) label[for=ck-files], .view:has(#vd-files:checked) label[for=vd-files], .view:has(#sd-files:checked) label[for=sd-files], .view:has(#wr-files:checked) label[for=wr-files] { background: linear-gradient(180deg, var(--lit-from), var(--lit-to)); box-shadow: var(--lit-shadow); color: var(--on-lit); }
+.view:has(#pc-hist:focus-visible) label[for=pc-hist], .view:has(#pc-board:focus-visible) label[for=pc-board], .view:has(#ck-files:focus-visible) label[for=ck-files], .view:has(#vd-files:focus-visible) label[for=vd-files], .view:has(#sd-files:focus-visible) label[for=sd-files], .view:has(#wr-files:focus-visible) label[for=wr-files] { outline: 2px solid var(--focus); outline-offset: 1px; }
 .parts-rule { display: block; height: 1px; margin: 4px 10px; background: var(--rule); }
 .p-more { display: none; margin: 1.5rem 0 1rem; padding: 1rem 1.25rem 1.25rem; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); }
 .p-more h3 { margin: 0 0 0.5rem; font-size: 15px; font-weight: 600; }
 .p-note { margin: 0.75rem 0 0; font-size: 0.85rem; color: var(--ink-3); }
 .lab:not(:has(#pc-ask:checked)) .p-demo { display: none; }
 .lab:has(#pc-flow:checked) .p-flow, .lab:has(#pc-bench:checked) .p-bench, .lab:has(#pc-ext:checked) .p-ext, .lab:has(#pc-arena:checked) .p-arena, .lab:has(#pc-hist:checked) .p-hist,
-.lab:has(#pc-board:checked) .p-board, .lab:has(#pc-keys:checked) .p-keys { display: block; }
+.lab:has(#pc-board:checked) .p-board { display: block; }
 .cr:not(:has(#ck-img:checked, #ck-vid:checked)) .p-demo { display: none; }
 .cr:has(#ck-canvas:checked) .p-canvas, .cr:has(#ck-animate:checked) .p-animate, .cr:has(#ck-3d:checked) .p-3d, .cr:has(#ck-doc:checked) .p-doc, .cr:has(#ck-code:checked) .p-code,
-.cr:has(#ck-audio:checked) .p-audio, .cr:has(#ck-files:checked, #vd-files:checked, #sd-files:checked, #wr-files:checked) .p-files, .cr:has(#ck-keys:checked, #vd-keys:checked, #sd-keys:checked, #wr-keys:checked) .p-keys { display: block; }
+.cr:has(#ck-audio:checked) .p-audio, .cr:has(#ck-files:checked, #vd-files:checked, #sd-files:checked, #wr-files:checked) .p-files { display: block; }
 
 /* ---------- Mock app window ---------- */
 .mock { margin: 1.5rem 0 1rem; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
@@ -453,7 +449,6 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
 #compare:has(#pc-arena:checked) .ab-pc-arena,
 #compare:has(#pc-hist:checked) .ab-pc-hist,
 #compare:has(#pc-board:checked) .ab-pc-board,
-#compare:has(#pc-keys:checked) .ab-pc-keys,
 .cr:has(#ck-canvas:checked) .ab-ck-canvas,
 .cr:has(#ck-animate:checked) .ab-ck-animate,
 .cr:has(#ck-3d:checked) .ab-ck-3d,
@@ -463,13 +458,9 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
 .cr:has(#ck-audio:checked) .ab-ck-audio,
 .cr:has(#ck-vid:checked) .ab-ck-vid,
 .cr:has(#ck-files:checked) .ab-ck-files,
-.cr:has(#ck-keys:checked) .ab-ck-keys,
 .cr:has(#vd-files:checked) .ab-vd-files,
-.cr:has(#vd-keys:checked) .ab-vd-keys,
 .cr:has(#sd-files:checked) .ab-sd-files,
-.cr:has(#sd-keys:checked) .ab-sd-keys,
 .cr:has(#wr-files:checked) .ab-wr-files,
-.cr:has(#wr-keys:checked) .ab-wr-keys,
 #deepdive:has(#dd-docs:checked) .ab-dd-docs,
 #deepdive:has(#dd-research:checked) .ab-dd-research,
 #library:has(#lb-all:checked) .ab-lb-all, #library:has(#lb-justmade:checked) .ab-lb-justmade,
@@ -770,7 +761,6 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
   body:has(#pc-arena:checked) .crumb.c-pc-arena,
   body:has(#pc-hist:checked) .crumb.c-pc-hist,
   body:has(#pc-board:checked) .crumb.c-pc-board,
-  body:has(#pc-keys:checked) .crumb.c-pc-keys,
   body:has(#as-new:checked) .crumb.c-as-new,
   body:has(#as-mine:checked) .crumb.c-as-mine,
   body:has(#as-tpl:checked) .crumb.c-as-tpl,
@@ -778,18 +768,14 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
   body:has(#ck-canvas:checked) .crumb.c-ck-canvas,
   body:has(#ck-animate:checked) .crumb.c-ck-animate,
   body:has(#ck-files:checked) .crumb.c-ck-files,
-  body:has(#ck-keys:checked) .crumb.c-ck-keys,
   body:has(#ck-vid:checked) .crumb.c-ck-vid,
   body:has(#ck-3d:checked) .crumb.c-ck-3d,
   body:has(#vd-files:checked) .crumb.c-vd-files,
-  body:has(#vd-keys:checked) .crumb.c-vd-keys,
   body:has(#ck-audio:checked) .crumb.c-ck-audio,
   body:has(#sd-files:checked) .crumb.c-sd-files,
-  body:has(#sd-keys:checked) .crumb.c-sd-keys,
   body:has(#ck-doc:checked) .crumb.c-ck-doc,
   body:has(#ck-code:checked) .crumb.c-ck-code,
   body:has(#wr-files:checked) .crumb.c-wr-files,
-  body:has(#wr-keys:checked) .crumb.c-wr-keys,
   body:has(#cl-social:checked) .crumb.c-cl-social,
   body:has(#cl-plan:checked) .crumb.c-cl-plan,
   body:has(#cl-mult:checked) .crumb.c-cl-mult,
