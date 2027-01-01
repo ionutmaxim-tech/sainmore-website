@@ -1,4 +1,4 @@
-/* App-style layout for sainmore.com, drawn like the app's default look since v0.8.57 (components/look/look.css, keys.css, sidebar.css, bars.css; before that clearSidebar.css, clearControls.css, depthLook.css, bannerLine.css). Loaded after site.css; uses its tokens.
+/* App-style layout for sainmore.com, drawn like the app's default look at v0.8.58 (components/look/look.css, keys.css, sidebar.css, bars.css; before that clearSidebar.css, clearControls.css, depthLook.css, bannerLine.css). Loaded after site.css; uses its tokens.
    No JavaScript: screens switch with :target, demos with radio buttons and :has(). */
 
 .ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
@@ -71,8 +71,6 @@ body { background: var(--win) var(--frame-light) 0 0 / 100vw 100vh no-repeat fix
   border: 0; border-radius: 4px; background: none;
   color: var(--ink); font-size: 12.5px; line-height: 1.3; text-decoration: none; text-shadow: var(--word-shadow);
 }
-/* The places as white line drawings (sidebar/placeLines.ts); Your AI keeps its coloured picture, as in the app */
-.ic.ic-line { stroke-width: 1.6; }
 .side-nav a:hover { color: var(--ink); text-decoration: none; }
 .side-nav a:hover > .ic { filter: var(--glyph-shadow) brightness(1.14); }
 .side-nav a > .ic { width: 20px; height: 20px; margin: 0 2px; filter: var(--glyph-shadow); }
@@ -82,6 +80,20 @@ body { background: var(--win) var(--frame-light) 0 0 / 100vw 100vh no-repeat fix
 .sprite-art, .ic.ic-art { --color-accent: #4c5bd4; --color-gold: #a86a06; --color-ok: #18864f; --color-fg-muted: #4b5563; --color-raised: #eef0f3; }  /* the last two: Your AI's lens (styles.css at v0.8.52) */
 @media (prefers-color-scheme: dark) { .sprite-art, .ic.ic-art { --color-accent: #a78bfa; --color-gold: #e6b450; --color-ok: #4cc38a; --color-fg-muted: #9aa3ae; --color-raised: #171b21; } }
 .side-nav a > .ic.ic-art { width: 24px; height: 24px; margin: 0; }
+/* The places in steel grey, the open one in its own colours (look/sidebar.css at v0.8.58); Your AI’s lens keeps its colours. On light the steel is darker, with a fine dark edge */
+.sprite-steel, .ic.ic-art > .u-st { --color-accent: #5f7f94; --color-gold: #c2d4df; --color-ok: #86a3b5; }
+.u-st { display: var(--st, inline); } .u-co { display: var(--co, none); }
+.side-nav a > .ic.ic-duo { filter: drop-shadow(0 0 0.45px rgb(24 32 38 / 0.95)) var(--glyph-shadow) !important; }
+@media (prefers-color-scheme: dark) { .sprite-steel, .ic.ic-art > .u-st { --color-accent: #8ea6b6; --color-gold: #dfe9ef; --color-ok: #b4cad8; } .side-nav a > .ic.ic-duo { filter: var(--glyph-shadow) !important; } }
+/* The scroll bar (styles.css at v0.8.58): a light key in a dark groove, lighter under the pointer, cyan while it is dragged */
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { border-radius: 4px; background: color-mix(in srgb, var(--canvas) 75%, transparent); }
+  ::-webkit-scrollbar-thumb { min-height: 40px; min-width: 40px; border: 1px solid transparent; border-radius: 5px; background-color: color-mix(in srgb, var(--ink-2) 72%, var(--canvas)); background-clip: padding-box; }
+  ::-webkit-scrollbar-thumb:hover { background-color: var(--ink); }
+  ::-webkit-scrollbar-thumb:active { background-color: var(--light); }
+  ::-webkit-scrollbar-corner { background: transparent; }
+}
 .side-nav .sn { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 /* The number of parts and the arrow at the right of a card */
 .side-nav .n { display: flex; align-items: center; gap: 4px; flex: none; font: 600 9.5px/1 var(--font-mono); color: var(--ink-3); }
@@ -115,16 +127,16 @@ main { grid-area: main; position: relative; z-index: 1; min-width: 0; min-height
 /* A screen's heading (banner.css, ScreenBanner.tsx and bannerLine.css at v0.8.55): no box and no picture. The phrase in the heading font, its second part in the accent; the screen's name small and muted beside it; the screen's buttons on the right; under the phrase a hair-thin line of light as wide as it, fading at both ends, with a lens of light under the middle and a soft glow above. The description stays under it */
 .view-head { position: relative; margin-bottom: 1.25rem; }
 .banner { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 44px; padding: 4px 0 10px; }
-.banner .bw { position: relative; order: 0; flex: 0 1 auto; min-width: 0; max-width: max-content; margin: 0; align-self: baseline; font: var(--head-weight) 17px/22px var(--head); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); text-wrap: balance; text-shadow: var(--head-shadow); }
+.banner .bw { position: relative; order: 0; flex: 0 1 auto; min-width: 0; max-width: max-content; margin: 0; align-self: baseline; font: var(--head-weight) 22px/28px var(--head); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); text-wrap: balance; text-shadow: var(--head-shadow); }
 .banner .bw::before { content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 1px; background: linear-gradient(90deg, transparent, var(--light) 50%, transparent); pointer-events: none; }
 .banner .bw::after { content: ""; position: absolute; left: calc(50% - 60px); bottom: -10px; width: 120px; max-width: 100%; height: 17px; background: radial-gradient(26px 1.4px at 50% calc(100% - 0.5px), var(--light-core) 60%, transparent), radial-gradient(50% 100% at 50% 100%, color-mix(in srgb, var(--light) 34%, transparent), color-mix(in srgb, var(--light) 11%, transparent) 50%, transparent); pointer-events: none; }
-.banner .bw b { font-weight: inherit; color: color-mix(in srgb, var(--banner-words) 82%, var(--ink)); }
+.banner .bw b { font-weight: inherit; color: var(--banner-words); }
 .banner .beta { margin-left: 0.5rem; font-family: var(--font); letter-spacing: 0; text-transform: none; text-shadow: none; }
 .banner h2.vh { order: 1; position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; clip-path: none; white-space: nowrap; align-self: baseline; font: 400 12.5px/16px var(--font); letter-spacing: 0; text-transform: none; color: var(--ink-2); text-shadow: none; }
 .bn-ctl { order: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 10px; margin-left: auto; }
 .view-head > .vh-line { display: block; margin: 12px 0 0; }
 /* A narrow screen: the phrase a little smaller, as the app makes it on a narrow pane */
-@media (max-width: 480px) { .banner .bw { font-size: 14px; line-height: 20px; } }
+@media (max-width: 480px) { .banner .bw { font-size: 17px; line-height: 22px; } }
 .bw-parts .w:not(:first-child) { display: none; }
 @supports selector(:has(*)) {
   .cr:has(#ck-canvas:checked, #ck-animate:checked, #ck-3d:checked, #ck-code:checked) .bw-parts .w:first-child { display: none; }
@@ -174,7 +186,7 @@ main { grid-area: main; position: relative; z-index: 1; min-width: 0; min-height
   body:has(#library:target) a[data-v="library"] > .ic, body:has(#deepdive:target) a[data-v="deepdive"] > .ic,
   body:has(#prompts:target) a[data-v="prompts"] > .ic, body:has(#assistants:target) a[data-v="assistants"] > .ic,
   body:has(#automations:target) a[data-v="automations"] > .ic, body:has(#translate:target, #summarise:target) a[data-v="deepdive"] > .ic,
-  body:has(#faq:target, #faq :target) a[data-v="faq"] > .ic { color: var(--light); }
+  body:has(#faq:target, #faq :target) a[data-v="faq"] > .ic { color: var(--light); --st: none; --co: inline; }
   body:has(#app-home:target) a[data-v="app-home"] .n, body:has(#setup:target) a[data-v="setup"] .n, body:has(#projects:target) a[data-v="projects"] .n, body:has(#workspace:target) a[data-v="workspace"] .n,
   body:has(#compare:target) a[data-v="compare"] .n,
   body:has(#images:target, #ai-studio:target) a[data-v="images"] .n, body:has(#video:target) a[data-v="video"] .n, body:has(#sound:target) a[data-v="sound"] .n, body:has(#writing:target) a[data-v="writing"] .n, body:has(#posts:target, #creator:target) a[data-v="posts"] .n, body:has(#products:target) a[data-v="products"] .n, body:has(#shop:target) a[data-v="shop"] .n,
@@ -348,6 +360,8 @@ main { grid-area: main; position: relative; z-index: 1; min-width: 0; min-height
 .gen { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
 .btn.off { opacity: 0.55; cursor: default; }
 .btn.off:hover { filter: none; }
+/* Since 0.8.58 the main button stays bright orange also when there is nothing to send yet (look/keys.css) */
+.btn.go.off { opacity: 1; }
 .cr-out { display: flex; align-items: flex-start; justify-content: center; }
 .frame {
   width: 100%; aspect-ratio: 16 / 9; display: grid; place-items: center; text-align: center; padding: 1rem;
@@ -400,6 +414,8 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
 .tries a { grid-template-columns: auto 1fr auto; }
 .tries kbd { justify-self: end; font: 600 10px/1 var(--font-mono, Consolas, monospace); color: var(--ink-3); padding: 3px 5px; border: 1px solid var(--rule-strong); border-radius: 4px; background: var(--surface-2); }
 .tries .ic { padding: 6px; width: 32px; height: 32px; border-radius: 4px; background: color-mix(in srgb, var(--accent) 12%, transparent); }
+/* The places’ pictures in their colours at 30 px, with nothing behind them (home/AllTools.tsx at v0.8.58) */
+.tries .ic.ic-art { padding: 1px; width: 32px; height: 32px; background: none; filter: var(--glyph-shadow); }
 
 /* ---------- Phones and narrow windows: the title bar on top, the sidebar becomes a bar under it ---------- */
 @media (max-width: 860px) {
@@ -485,6 +501,7 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
 .cr:has(#sd-files:checked) .ab-sd-files,
 .cr:has(#wr-files:checked) .ab-wr-files,
 #deepdive:has(#dd-docs:checked) .ab-dd-docs,
+#deepdive:has(#dd-find:checked) .ab-dd-find,
 #deepdive:has(#dd-research:checked) .ab-dd-research,
 #library:has(#lb-all:checked) .ab-lb-all, #library:has(#lb-justmade:checked) .ab-lb-justmade,
 #library:has(#lb-dl:checked) .ab-lb-dl,
@@ -502,6 +519,7 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
 .p-main { display: none; }
 @supports not selector(:has(*)) { .p-main, .p-more { display: block; } }
 #deepdive:has(#dd-docs:checked) .p-dd-docs,
+#deepdive:has(#dd-find:checked) .p-dd-find,
 #deepdive:has(#dd-research:checked) .p-dd-research,
 #library:has(#lb-all:checked) .p-lb-all, #library:has(#lb-justmade:checked) .p-lb-justmade,
 #library:has(#lb-dl:checked) .p-lb-dl,
@@ -583,6 +601,8 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
 @media (max-width: 700px) { .banner { row-gap: 16px; } }
 /* A shade darker than other links: the page's dots lie behind these, and one fell to 4.49 : 1 */
 @media (prefers-color-scheme: light) { .whats-new h3 a { color: #3730a3; } }
+/* The line about the release before, under the New in cards */
+.whats-new + .intro { margin-top: 1.4rem; }
 
 /* @@generated by build.js: the open place's frame, its tree, the lit part and the part's name in the header */
 @supports selector(:has(*)) {
@@ -653,6 +673,7 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
   body:has(#cl-brand:checked) .tree label[for="cl-brand"],
   body:has(#cl-markets:checked) .tree label[for="cl-markets"],
   body:has(#dd-docs:checked) .tree label[for="dd-docs"],
+  body:has(#dd-find:checked) .tree label[for="dd-find"],
   body:has(#dd-research:checked) .tree label[for="dd-research"],
   body:has(#dd-summarise:checked) .tree label[for="dd-summarise"],
   body:has(#dd-translate:checked) .tree label[for="dd-translate"],
@@ -701,6 +722,7 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
   body:has(#cl-brand:checked) .tree label[for="cl-brand"]::after,
   body:has(#cl-markets:checked) .tree label[for="cl-markets"]::after,
   body:has(#dd-docs:checked) .tree label[for="dd-docs"]::after,
+  body:has(#dd-find:checked) .tree label[for="dd-find"]::after,
   body:has(#dd-research:checked) .tree label[for="dd-research"]::after,
   body:has(#dd-summarise:checked) .tree label[for="dd-summarise"]::after,
   body:has(#dd-translate:checked) .tree label[for="dd-translate"]::after,
@@ -749,6 +771,7 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
   body:has(#cl-brand:focus-visible) .tree label[for="cl-brand"],
   body:has(#cl-markets:focus-visible) .tree label[for="cl-markets"],
   body:has(#dd-docs:focus-visible) .tree label[for="dd-docs"],
+  body:has(#dd-find:focus-visible) .tree label[for="dd-find"],
   body:has(#dd-research:focus-visible) .tree label[for="dd-research"],
   body:has(#dd-summarise:focus-visible) .tree label[for="dd-summarise"],
   body:has(#dd-translate:focus-visible) .tree label[for="dd-translate"],
@@ -804,6 +827,7 @@ video.pic { aspect-ratio: 16 / 9; background: #000; }
   body:has(#cl-brand:checked) .crumb.c-cl-brand,
   body:has(#cl-markets:checked) .crumb.c-cl-markets,
   body:has(#dd-docs:checked) .crumb.c-dd-docs,
+  body:has(#dd-find:checked) .crumb.c-dd-find,
   body:has(#dd-research:checked) .crumb.c-dd-research,
   body:has(#dd-summarise:checked) .crumb.c-dd-summarise,
   body:has(#dd-translate:checked) .crumb.c-dd-translate,
